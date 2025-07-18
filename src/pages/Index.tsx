@@ -5,6 +5,7 @@ import { VillaGallery } from "@/components/VillaGallery";
 import { WhyStayHere } from "@/components/WhyStayHere";
 import { VillaTestimonials } from "@/components/VillaTestimonials";
 import { LocalAttractions } from "@/components/LocalAttractions";
+import { VillaLocation } from "@/components/VillaLocation";
 import { VillaBooking } from "@/components/VillaBooking";
 import { VillaFooter } from "@/components/VillaFooter";
 
@@ -30,6 +31,9 @@ const Index = () => {
         </section>
         <section id="activities">
           <LocalAttractions />
+        </section>
+        <section id="location">
+          <VillaLocation />
         </section>
         <section id="contact">
           <VillaBooking />

@@ -1,9 +1,34 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Calendar } from "lucide-react";
 
 export const VillaNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [isAtTop, setIsAtTop] = useState(true);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.pageYOffset;
+      setIsAtTop(scrollTop < 100);
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (e.clientY <= 100) {
+        setIsVisible(true);
+      } else if (window.pageYOffset > 100) {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, []);
 
   const navItems = [
     { label: "Home", href: "#home" },
@@ -11,12 +36,17 @@ export const VillaNavigation = () => {
     { label: "Gallery", href: "#gallery" },
     { label: "Amenities", href: "#amenities" },
     { label: "Activities", href: "#activities" },
+    { label: "Location", href: "#location" },
     { label: "Testimonials", href: "#testimonials" },
     { label: "Contact", href: "#contact" },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-md border-b border-white/20">
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      isVisible || isAtTop 
+        ? 'translate-y-0 bg-primary shadow-lg' 
+        : '-translate-y-full bg-primary/95'
+    }`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
