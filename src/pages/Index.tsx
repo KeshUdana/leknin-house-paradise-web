@@ -13,7 +13,7 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <VillaNavigation />
-      <main>
+      <main className="relative z-0 overflow-x-hidden">
         <section id="home">
           <VillaHero />
         </section>

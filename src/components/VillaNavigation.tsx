@@ -99,26 +99,26 @@ export const VillaNavigation = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-white/20">
+        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-white/20 animate-fade-in">
           <div className="container mx-auto px-4 py-4">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
                 <a
                   key={item.label}
                   href={item.href}
-                  className="font-inter text-foreground hover:text-primary transition-colors py-2"
+                  className="font-inter text-foreground hover:text-primary transition-colors py-2 text-base"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.label}
                 </a>
               ))}
               <div className="pt-4 border-t border-border flex flex-col space-y-3">
-                <Button variant="outline" size="sm" className="font-inter font-medium">
-                  <Phone className="h-4 w-4" />
+                <Button variant="outline" size="sm" className="font-inter font-medium justify-start">
+                  <Phone className="h-4 w-4 mr-2" />
                   Call Now
                 </Button>
-                <Button variant="default" size="sm" className="font-inter font-medium">
-                  <Calendar className="h-4 w-4" />
+                <Button variant="default" size="sm" className="font-inter font-medium justify-start">
+                  <Calendar className="h-4 w-4 mr-2" />
                   Book Stay
                 </Button>
               </div>

@@ -42,13 +42,13 @@ export const VillaLocation = () => {
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* Map Section */}
-          <div className="relative">
-            <div className="bg-white rounded-2xl shadow-2xl p-6">
+          <div className="relative order-2 lg:order-1">
+            <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-6">
               <div className="flex items-center gap-3 mb-6">
                 <MapPin className="h-6 w-6 text-primary" />
-                <h3 className="font-playfair text-2xl font-bold text-foreground">
+                <h3 className="font-playfair text-xl sm:text-2xl font-bold text-foreground">
                   Leknin House, Tangalle
                 </h3>
               </div>
@@ -67,7 +67,7 @@ export const VillaLocation = () => {
                 />
               </div>
               
-              <div className="mt-4 text-sm text-muted-foreground">
+              <div className="mt-4 text-sm text-muted-foreground space-y-1">
                 <p>📍 Southern Province, Sri Lanka</p>
                 <p>🏖️ 2 minutes walk to pristine beaches</p>
                 <p>✈️ 45 minutes from Mattala Airport</p>
@@ -76,25 +76,25 @@ export const VillaLocation = () => {
           </div>
 
           {/* Activities Section */}
-          <div className="space-y-6">
-            <h3 className="font-playfair text-3xl font-bold text-foreground mb-8">
+          <div className="order-1 lg:order-2">
+            <h3 className="font-playfair text-2xl sm:text-3xl font-bold text-foreground mb-6 lg:mb-8">
               Amazing Experiences Nearby
             </h3>
             
-            <div className="grid gap-6">
+            <div className="grid gap-4 sm:gap-6">
               {activities.map((activity, index) => (
                 <div 
                   key={index}
-                  className="flex items-start gap-4 p-6 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+                  className="flex items-start gap-4 p-4 sm:p-6 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
                 >
-                  <div className="bg-primary/10 p-3 rounded-lg">
+                  <div className="bg-primary/10 p-3 rounded-lg flex-shrink-0">
                     <activity.icon className="h-6 w-6 text-primary" />
                   </div>
                   <div>
                     <h4 className="font-inter font-semibold text-lg text-foreground mb-2">
                       {activity.title}
                     </h4>
-                    <p className="text-muted-foreground">
+                    <p className="text-muted-foreground text-sm sm:text-base">
                       {activity.description}
                     </p>
                   </div>

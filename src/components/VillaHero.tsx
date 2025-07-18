@@ -16,7 +16,7 @@ export const VillaHero = () => {
       </div>
 
       {/* Hero Content */}
-      <div className="relative z-10 h-full flex items-center justify-center text-center px-4">
+      <div className="relative z-10 h-full flex items-center justify-center text-center px-4 pt-16 pb-20">
         <div className="max-w-4xl mx-auto">
           <div className="mb-6 flex items-center justify-center gap-2 text-white/90">
             <MapPin className="h-5 w-5" />
@@ -42,7 +42,7 @@ export const VillaHero = () => {
             </Button>
           </div>
 
-          <div className="flex justify-center items-center gap-8 text-white/80 font-inter text-sm">
+          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 text-white/80 font-inter text-sm">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-accent rounded-full" />
               <span>Private Pool</span>

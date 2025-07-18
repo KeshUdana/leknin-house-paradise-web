@@ -54,7 +54,7 @@ export const VillaGallery = () => {
         </div>
 
         {/* Gallery Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {galleryImages.map((image, index) => (
             <Card 
               key={index} 
@@ -93,18 +93,18 @@ export const VillaGallery = () => {
 
       {/* Image Modal */}
       {selectedImage && (
-        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4 animate-fade-in">
           <div className="relative max-w-4xl max-h-[90vh] w-full">
             <button
               onClick={() => setSelectedImage(null)}
-              className="absolute top-4 right-4 z-10 p-2 bg-black/50 rounded-full text-white hover:bg-black/70 transition-colors"
+              className="absolute -top-2 -right-2 z-10 p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors"
             >
-              <X className="h-6 w-6" />
+              <X className="h-5 w-5" />
             </button>
             <img
               src={selectedImage}
               alt="Villa Image"
-              className="w-full h-full object-contain rounded-lg"
+              className="w-full h-full max-h-[85vh] object-contain rounded-lg"
             />
           </div>
         </div>
