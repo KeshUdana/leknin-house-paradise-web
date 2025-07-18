@@ -1,0 +1,101 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Menu, X, Phone, Calendar } from "lucide-react";
+
+export const VillaNavigation = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navItems = [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "Amenities", href: "#amenities" },
+    { label: "Activities", href: "#activities" },
+    { label: "Testimonials", href: "#testimonials" },
+    { label: "Contact", href: "#contact" },
+  ];
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-md border-b border-white/20">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <div className="flex items-center">
+            <h1 className="font-playfair text-2xl font-bold text-white">
+              Leknin House
+            </h1>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-8">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="font-inter text-white/90 hover:text-white transition-colors text-sm"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Desktop CTA Buttons */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Button variant="villa" size="sm" className="font-inter font-medium">
+              <Phone className="h-4 w-4" />
+              Call Now
+            </Button>
+            <Button variant="luxury" size="sm" className="font-inter font-medium">
+              <Calendar className="h-4 w-4" />
+              Book Stay
+            </Button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <Button
+            variant="villa"
+            size="icon"
+            className="md:hidden"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </Button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-white/20">
+          <div className="container mx-auto px-4 py-4">
+            <div className="flex flex-col space-y-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="font-inter text-foreground hover:text-primary transition-colors py-2"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <div className="pt-4 border-t border-border flex flex-col space-y-3">
+                <Button variant="outline" size="sm" className="font-inter font-medium">
+                  <Phone className="h-4 w-4" />
+                  Call Now
+                </Button>
+                <Button variant="default" size="sm" className="font-inter font-medium">
+                  <Calendar className="h-4 w-4" />
+                  Book Stay
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+};

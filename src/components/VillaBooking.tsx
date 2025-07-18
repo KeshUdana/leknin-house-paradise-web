@@ -1,0 +1,215 @@
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Calendar, MessageCircle, Phone, Mail, Users, MapPin } from "lucide-react";
+
+export const VillaBooking = () => {
+  return (
+    <section className="py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
+      <div className="container mx-auto px-4">
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* Contact Information */}
+          <div>
+            <div className="mb-8">
+              <span className="font-inter text-sm tracking-wide text-primary uppercase block mb-4">
+                Get in Touch
+              </span>
+              <h2 className="font-playfair text-4xl md:text-5xl font-bold text-foreground mb-6">
+                Book Your Stay
+              </h2>
+              <p className="font-inter text-muted-foreground text-lg leading-relaxed">
+                Ready to experience the magic of Leknin House? Contact us to check availability 
+                and make your reservation for an unforgettable tropical getaway.
+              </p>
+            </div>
+
+            {/* Contact Methods */}
+            <div className="space-y-6">
+              <Card className="p-6 border-0 bg-card/50 backdrop-blur-sm hover:shadow-soft transition-all duration-300">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-full bg-gradient-tropical">
+                    <MessageCircle className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-inter font-semibold text-foreground mb-1">
+                      WhatsApp
+                    </h4>
+                    <p className="text-muted-foreground">+94 77 123 4567</p>
+                    <Button variant="link" className="p-0 h-auto font-inter text-sm text-primary">
+                      Send Message
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-6 border-0 bg-card/50 backdrop-blur-sm hover:shadow-soft transition-all duration-300">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-full bg-gradient-ocean">
+                    <Phone className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-inter font-semibold text-foreground mb-1">
+                      Call Us
+                    </h4>
+                    <p className="text-muted-foreground">+94 77 123 4567</p>
+                    <Button variant="link" className="p-0 h-auto font-inter text-sm text-primary">
+                      Call Now
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="p-6 border-0 bg-card/50 backdrop-blur-sm hover:shadow-soft transition-all duration-300">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 rounded-full bg-gradient-sunset">
+                    <Mail className="h-6 w-6 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-inter font-semibold text-foreground mb-1">
+                      Email
+                    </h4>
+                    <p className="text-muted-foreground">info@lekninhouse.com</p>
+                    <Button variant="link" className="p-0 h-auto font-inter text-sm text-primary">
+                      Send Email
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Quick Info */}
+            <div className="mt-8 p-6 bg-gradient-hero rounded-2xl text-white">
+              <h4 className="font-playfair text-xl font-bold mb-4">
+                Quick Information
+              </h4>
+              <div className="space-y-3 font-inter text-sm">
+                <div className="flex items-center gap-3">
+                  <MapPin className="h-4 w-4" />
+                  <span>Mirissa, Southern Province, Sri Lanka</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Users className="h-4 w-4" />
+                  <span>Accommodates up to 8 guests</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Calendar className="h-4 w-4" />
+                  <span>Minimum 3-night stay</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Booking Form */}
+          <Card className="p-8 border-0 bg-card shadow-floating">
+            <h3 className="font-playfair text-2xl font-bold text-foreground mb-6">
+              Inquiry Form
+            </h3>
+            
+            <form className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="firstName" className="font-inter text-sm font-medium">
+                    First Name
+                  </Label>
+                  <Input
+                    id="firstName"
+                    placeholder="Enter your first name"
+                    className="font-inter"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lastName" className="font-inter text-sm font-medium">
+                    Last Name
+                  </Label>
+                  <Input
+                    id="lastName"
+                    placeholder="Enter your last name"
+                    className="font-inter"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="email" className="font-inter text-sm font-medium">
+                  Email Address
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  className="font-inter"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="phone" className="font-inter text-sm font-medium">
+                  Phone Number
+                </Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  placeholder="Enter your phone number"
+                  className="font-inter"
+                />
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="checkIn" className="font-inter text-sm font-medium">
+                    Check-in Date
+                  </Label>
+                  <Input
+                    id="checkIn"
+                    type="date"
+                    className="font-inter"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="checkOut" className="font-inter text-sm font-medium">
+                    Check-out Date
+                  </Label>
+                  <Input
+                    id="checkOut"
+                    type="date"
+                    className="font-inter"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="guests" className="font-inter text-sm font-medium">
+                  Number of Guests
+                </Label>
+                <Input
+                  id="guests"
+                  type="number"
+                  min="1"
+                  max="8"
+                  placeholder="How many guests?"
+                  className="font-inter"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="message" className="font-inter text-sm font-medium">
+                  Special Requests
+                </Label>
+                <Textarea
+                  id="message"
+                  placeholder="Tell us about any special requirements or requests..."
+                  className="font-inter min-h-[100px]"
+                />
+              </div>
+
+              <Button variant="luxury" size="lg" className="w-full font-inter font-medium">
+                Send Inquiry
+              </Button>
+            </form>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};

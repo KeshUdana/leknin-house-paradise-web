@@ -1,12 +1,41 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { VillaNavigation } from "@/components/VillaNavigation";
+import { VillaHero } from "@/components/VillaHero";
+import { VillaAbout } from "@/components/VillaAbout";
+import { VillaGallery } from "@/components/VillaGallery";
+import { WhyStayHere } from "@/components/WhyStayHere";
+import { VillaTestimonials } from "@/components/VillaTestimonials";
+import { LocalAttractions } from "@/components/LocalAttractions";
+import { VillaBooking } from "@/components/VillaBooking";
+import { VillaFooter } from "@/components/VillaFooter";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen">
+      <VillaNavigation />
+      <main>
+        <section id="home">
+          <VillaHero />
+        </section>
+        <section id="about">
+          <VillaAbout />
+        </section>
+        <section id="gallery">
+          <VillaGallery />
+        </section>
+        <section id="amenities">
+          <WhyStayHere />
+        </section>
+        <section id="testimonials">
+          <VillaTestimonials />
+        </section>
+        <section id="activities">
+          <LocalAttractions />
+        </section>
+        <section id="contact">
+          <VillaBooking />
+        </section>
+      </main>
+      <VillaFooter />
     </div>
   );
 };

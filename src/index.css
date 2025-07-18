@@ -1,42 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Leknin House Design System - Santorini meets Sri Lankan Tropical Luxury */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Base colors - Pure whites and soft creams */
+    --background: 0 0% 98%;
+    --foreground: 213 27% 12%;
 
+    /* Card and surface colors */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 213 27% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 213 27% 12%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary - Deep ocean blue */
+    --primary: 200 85% 25%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary - Soft turquoise */
+    --secondary: 180 65% 85%;
+    --secondary-foreground: 200 85% 25%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Muted - Warm cream */
+    --muted: 35 20% 95%;
+    --muted-foreground: 213 27% 35%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Accent - Vibrant turquoise */
+    --accent: 180 100% 70%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Tropical green */
+    --tropical: 155 80% 40%;
+    --tropical-foreground: 0 0% 100%;
+
+    /* Sandy beige */
+    --sandy: 35 35% 85%;
+    --sandy-foreground: 213 27% 12%;
+
+    /* Sunset orange */
+    --sunset: 25 95% 65%;
+    --sunset-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 180 20% 90%;
+    --input: 180 20% 90%;
+    --ring: 180 100% 70%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(180 100% 70%) 0%, hsl(200 85% 25%) 100%);
+    --gradient-ocean: linear-gradient(180deg, hsl(180 100% 70%) 0%, hsl(200 85% 25%) 100%);
+    --gradient-sunset: linear-gradient(135deg, hsl(25 95% 65%) 0%, hsl(15 90% 55%) 100%);
+    --gradient-tropical: linear-gradient(135deg, hsl(155 80% 40%) 0%, hsl(180 100% 70%) 100%);
+    
+    /* Elegant shadows */
+    --shadow-soft: 0 4px 24px -4px hsl(180 100% 70% / 0.1);
+    --shadow-elegant: 0 8px 40px -8px hsl(200 85% 25% / 0.15);
+    --shadow-floating: 0 16px 64px -16px hsl(180 100% 70% / 0.2);
+
+    /* Smooth transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +133,90 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-inter;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Smooth scrolling for navigation */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* Elegant hover effects */
+  .hover-lift {
+    @apply transform transition-all duration-300 hover:-translate-y-2 hover:shadow-floating;
+  }
+
+  /* Background overlays */
+  .overlay-gradient {
+    @apply bg-gradient-to-t from-black/60 via-black/20 to-transparent;
+  }
+
+  /* Text gradients */
+  .text-gradient-hero {
+    @apply bg-gradient-hero bg-clip-text text-transparent;
+  }
+
+  .text-gradient-ocean {
+    @apply bg-gradient-ocean bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s ease-out;
+  }
+
+  /* Backdrop blur utilities */
+  .backdrop-blur-elegant {
+    backdrop-filter: blur(20px);
+  }
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
