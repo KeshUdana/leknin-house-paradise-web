@@ -14,6 +14,9 @@ export const VillaNavigation = () => {
     };
 
     const handleMouseMove = (e: MouseEvent) => {
+      // Don't hide navbar on mobile when menu is open
+      if (isMenuOpen) return;
+      
       if (e.clientY <= 100) {
         setIsVisible(true);
       } else if (window.pageYOffset > 100) {
@@ -28,7 +31,7 @@ export const VillaNavigation = () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, []);
+  }, [isMenuOpen]);
 
   const navItems = [
     { label: "Home", href: "#home" },
