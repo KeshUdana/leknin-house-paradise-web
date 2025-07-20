@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Calendar } from "lucide-react";
 
@@ -34,14 +35,14 @@ export const VillaNavigation = () => {
   }, [isMenuOpen]);
 
   const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Amenities", href: "#amenities" },
-    { label: "Activities", href: "#activities" },
-    { label: "Location", href: "#location" },
-    { label: "Testimonials", href: "#testimonials" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "#home", isExternal: false },
+    { label: "About", href: "/about", isExternal: true },
+    { label: "Gallery", href: "#gallery", isExternal: false },
+    { label: "Amenities", href: "#amenities", isExternal: false },
+    { label: "Activities", href: "#activities", isExternal: false },
+    { label: "Location", href: "#location", isExternal: false },
+    { label: "Testimonials", href: "#testimonials", isExternal: false },
+    { label: "Contact", href: "#contact", isExternal: false },
   ];
 
   return (
@@ -62,13 +63,23 @@ export const VillaNavigation = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="font-inter text-white/90 hover:text-white transition-colors text-sm"
-              >
-                {item.label}
-              </a>
+              item.isExternal ? (
+                <Link
+                  key={item.label}
+                  to={item.href}
+                  className="font-inter text-white/90 hover:text-white transition-colors text-sm"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="font-inter text-white/90 hover:text-white transition-colors text-sm"
+                >
+                  {item.label}
+                </a>
+              )
             ))}
           </div>
 
@@ -106,14 +117,25 @@ export const VillaNavigation = () => {
           <div className="container mx-auto px-4 py-4">
             <div className="flex flex-col space-y-4">
               {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="font-inter text-foreground hover:text-primary transition-colors py-2 text-base"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
+                item.isExternal ? (
+                  <Link
+                    key={item.label}
+                    to={item.href}
+                    className="font-inter text-foreground hover:text-primary transition-colors py-2 text-base"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="font-inter text-foreground hover:text-primary transition-colors py-2 text-base"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                )
               ))}
               <div className="pt-4 border-t border-border flex flex-col space-y-3">
                 <Button variant="outline" size="sm" className="font-inter font-medium justify-start">
