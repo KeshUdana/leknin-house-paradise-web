@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Camera, X } from "lucide-react";
+import { Camera } from "lucide-react";
+import { VillaGalleryModal } from "./VillaGalleryModal";
 import villaHero from "@/assets/villa-hero.jpg";
 import villaPool from "@/assets/villa-pool.jpg";
 import villaInterior from "@/assets/villa-interior.jpg";
 import beachSunset from "@/assets/beach-sunset.jpg";
 
 export const VillaGallery = () => {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const galleryImages = [
     {
@@ -59,7 +60,7 @@ export const VillaGallery = () => {
             <Card 
               key={index} 
               className="group overflow-hidden cursor-pointer hover:shadow-floating transition-all duration-300 border-0"
-              onClick={() => setSelectedImage(image.src)}
+              onClick={() => setIsModalOpen(true)}
             >
               <div className="relative aspect-square overflow-hidden">
                 <img
@@ -85,30 +86,21 @@ export const VillaGallery = () => {
 
         {/* View More Button */}
         <div className="text-center mt-12">
-          <Button variant="ocean" size="lg" className="font-inter font-medium">
+          <Button 
+            variant="ocean" 
+            size="lg" 
+            className="font-inter font-medium"
+            onClick={() => setIsModalOpen(true)}
+          >
             View Full Gallery
           </Button>
         </div>
       </div>
 
-      {/* Image Modal */}
-      {selectedImage && (
-        <div className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4 animate-fade-in">
-          <div className="relative max-w-4xl max-h-[90vh] w-full">
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute -top-2 -right-2 z-10 p-3 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-colors"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <img
-              src={selectedImage}
-              alt="Villa Image"
-              className="w-full h-full max-h-[85vh] object-contain rounded-lg"
-            />
-          </div>
-        </div>
-      )}
+      <VillaGalleryModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+      />
     </section>
   );
 };
