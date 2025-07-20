@@ -1,5 +1,6 @@
 import { VillaNavigation } from "@/components/VillaNavigation";
 import { VillaHero } from "@/components/VillaHero";
+import { VillaRankings } from "@/components/VillaRankings";
 import { VillaAbout } from "@/components/VillaAbout";
 import { VillaGallery } from "@/components/VillaGallery";
 import { WhyStayHere } from "@/components/WhyStayHere";
@@ -16,6 +17,9 @@ const Index = () => {
       <main className="relative z-0 overflow-x-hidden">
         <section id="home">
           <VillaHero />
+        </section>
+        <section id="rankings">
+          <VillaRankings />
         </section>
         <section id="about">
           <VillaAbout />
