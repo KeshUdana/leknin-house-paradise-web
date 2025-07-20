@@ -63,8 +63,20 @@ export const VillaTestimonials = () => {
               className="p-8 border-0 bg-card/60 backdrop-blur-sm hover:shadow-floating transition-all duration-300 hover:-translate-y-2"
             >
               <div className="space-y-4">
+                
+                {/* Avatar */}
+                <div className="flex justify-center">
+                  <div className="h-14 w-14 rounded-full overflow-hidden border border-border shadow-sm">
+                    <img
+                      src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(testimonial.name)}`}
+                      alt={`${testimonial.name}'s avatar`}
+                      className="object-cover h-full w-full"
+                    />
+                  </div>
+                </div>
+
                 {/* Rating */}
-                <div className="flex items-center gap-1">
+                <div className="flex items-center justify-center gap-1">
                   {renderStars(testimonial.rating)}
                 </div>
 
@@ -77,7 +89,7 @@ export const VillaTestimonials = () => {
                 </div>
 
                 {/* Guest Info */}
-                <div className="pt-4 border-t border-border">
+                <div className="pt-4 border-t border-border text-center">
                   <h4 className="font-inter font-semibold text-foreground">
                     {testimonial.name}
                   </h4>

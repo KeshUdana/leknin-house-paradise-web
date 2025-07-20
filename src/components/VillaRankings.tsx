@@ -1,5 +1,8 @@
 import { Star, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import bookingLogo from '../assets/bookingcom-1.svg';
+import tripAdvisorLogo from '../assets/tripadvisor-seeklogo.png';
+import airbnbLogo from '../assets/airbnb.svg';
 
 const VillaRankings = () => {
   const rankings = [
@@ -9,25 +12,25 @@ const VillaRankings = () => {
       reviews: 127,
       badge: "Certificate of Excellence",
       link: "https://tripadvisor.com/property-link",
-      logo: "🏆",
+      logo: tripAdvisorLogo,
       color: "from-green-500 to-green-600"
     },
-    {
+   {
       platform: "Booking.com",
       rating: 9.4,
       reviews: 89,
       badge: "Guest Favorite",
       link: "https://booking.com/property-link",
-      logo: "🏅",
+      logo: bookingLogo,
       color: "from-blue-500 to-blue-600"
-    },
+},
     {
       platform: "Airbnb",
       rating: 4.95,
       reviews: 156,
       badge: "Superhost",
       link: "https://airbnb.com/property-link",
-      logo: "⭐",
+      logo: airbnbLogo,
       color: "from-pink-500 to-red-500"
     }
   ];
@@ -51,7 +54,14 @@ const VillaRankings = () => {
               className="group relative bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
             >
               {/* Platform Logo */}
-              <div className="text-4xl mb-4">{ranking.logo}</div>
+<div className="mb-4 flex justify-center items-center h-10">
+  {typeof ranking.logo === "string" && ranking.logo.includes("assets") ? (
+    <img src={ranking.logo} alt={`${ranking.platform} logo`} className="h-8 object-contain" />
+  ) : (
+    <span className="text-4xl">{ranking.logo}</span>
+  )}
+</div>
+
               
               {/* Platform Name */}
               <h3 className="text-xl font-bold text-foreground mb-2">
