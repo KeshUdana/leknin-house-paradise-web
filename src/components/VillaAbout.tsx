@@ -53,24 +53,17 @@ export const VillaAbout = () => {
             </div>
             
             <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
-              <p className="text-lg">
-                Nestled in the tropical paradise of southern Sri Lanka, Leknin House combines 
-                the pristine elegance of Santorini architecture with the lush beauty of the 
-                Indian Ocean coastline.
-              </p>
               
-              <p>
-                This exclusive villa offers a perfect blend of luxury and serenity, featuring 
-                white-washed walls, azure accents, and breathtaking ocean views. Every detail 
-                has been carefully curated to provide an unforgettable experience.
-              </p>
               
-              <p>
-                Whether you're seeking a romantic getaway, a family retreat, or a peaceful 
-                escape from the world, Leknin House provides the perfect setting for your 
-                dream vacation.
-              </p>
-            </div>
+        <p> A Serendipitous Discovery
+Leknin House was born from a spontaneous stop by Eshantha and his family, captivated by the stunning Pallikudawa Bay and its vibrant natural beauty. Drawn to the lush greenery, friendly birdlife, and serene atmosphere, Esh couldn’t forget this tropical paradise — and decided to bring a dream retreat to life.
+
+Steps from the Beach, Close to Tangalle
+Just 150 meters from the beach and a kilometer from Tangalle town, Leknin House offers the perfect balance of seclusion and accessibility. Despite pandemic setbacks, the vision for a peaceful, private haven came to life — surrounded by trees, birds, and ocean breeze.
+
+Nature’s Private Villa Escape
+Framed by the golden blossoms of the Ehela tree, Leknin House is more than a villa — it’s a sanctuary for bird lovers and nature seekers. From woodpeckers and peacocks to toucans resting at dusk, each day invites calm, connection, and quiet luxury by the poolside.
+          </p>  </div>
 
             <div className="mt-8">
               <Button variant="luxury" size="lg" className="font-inter font-medium">
