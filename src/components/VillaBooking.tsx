@@ -35,6 +35,11 @@ export const VillaBooking = () => {
       setErrors({ ...errors, [e.target.id]: "" });
     }
   };
+console.log("ENV", {
+  userId: import.meta.env.VITE_EMAILJS_USER_ID,
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+});
 
   const validateForm = () => {
     const newErrors: Errors = {};
@@ -55,9 +60,17 @@ export const VillaBooking = () => {
   };
 
 const sendEmail = async () => {
-  // Initialize EmailJS with your User ID from environment variables
-  emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_USER_ID || '');
-  
+  const userId = import.meta.env.VITE_EMAILJS_USER_ID;
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+
+  if (!userId || !serviceId || !templateId) {
+    console.error("EmailJS credentials are missing. Check your .env file.");
+    return false;
+  }
+
+  emailjs.init(userId);
+
   const templateParams = {
     from_name: `${form.firstName} ${form.lastName}`,
     from_email: form.email,
@@ -65,22 +78,19 @@ const sendEmail = async () => {
     check_in: form.checkIn,
     check_out: form.checkOut,
     guests: form.guests,
-    message: form.message || 'No special requests',
-    to_email: 'info@lekninhouse.com' // Business owner's email
+    message: form.message || "No special requests",
+    to_email: "helloleknin@gmail.com",
   };
 
   try {
-    await emailjs.send(
-      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '', // From environment variables
-      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '', // From environment variables
-      templateParams
-    );
+    await emailjs.send(serviceId, templateId, templateParams);
     return true;
   } catch (error) {
-    console.error('Failed to send email:', error);
+    console.error("Failed to send email:", error);
     return false;
   }
 };
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,11 +133,7 @@ const sendEmail = async () => {
     }
   };
 
-  //Console logs for debugging
-  console.log('EMAILJS_USER_ID:', process.env.NEXT_PUBLIC_EMAILJS_USER_ID);
-console.log('EMAILJS_SERVICE_ID:', process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID);
-console.log('EMAILJS_TEMPLATE_ID:', process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID);
-
+  
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
