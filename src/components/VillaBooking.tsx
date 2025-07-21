@@ -8,6 +8,7 @@ import { Calendar, MessageCircle, Phone, Mail, Users, MapPin } from "lucide-reac
 import wavesWatermark from "@/assets/waves-watermark.png";
 import { db } from "@/lib/firebase";
 import { collection, addDoc } from "firebase/firestore";
+import emailjs from 'emailjs-com';
 
 export const VillaBooking = () => {
   const [form, setForm] = useState({
@@ -28,10 +29,9 @@ export const VillaBooking = () => {
   const [errors, setErrors] = useState<Errors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.id]: e.target.value });
-    // Clear error when user starts typing
-    if (errors[e.target.id]) {
+    if (errors[e.target.id as FormFields]) {
       setErrors({ ...errors, [e.target.id]: "" });
     }
   };
@@ -54,7 +54,35 @@ export const VillaBooking = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e) => {
+const sendEmail = async () => {
+  // Initialize EmailJS with your User ID from environment variables
+  emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_USER_ID || '');
+  
+  const templateParams = {
+    from_name: `${form.firstName} ${form.lastName}`,
+    from_email: form.email,
+    phone: form.phone,
+    check_in: form.checkIn,
+    check_out: form.checkOut,
+    guests: form.guests,
+    message: form.message || 'No special requests',
+    to_email: 'info@lekninhouse.com' // Business owner's email
+  };
+
+  try {
+    await emailjs.send(
+      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '', // From environment variables
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '', // From environment variables
+      templateParams
+    );
+    return true;
+  } catch (error) {
+    console.error('Failed to send email:', error);
+    return false;
+  }
+};
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!validateForm()) {
@@ -63,10 +91,18 @@ export const VillaBooking = () => {
 
     setIsSubmitting(true);
     try {
+      // Save to Firestore
       await addDoc(collection(db, "inquiries"), {
         ...form,
         timestamp: new Date(),
       });
+
+      // Send email
+      const emailSent = await sendEmail();
+      if (!emailSent) {
+        throw new Error("Email sending failed");
+      }
+
       alert("Inquiry sent successfully!");
       setForm({
         firstName: "",
@@ -86,6 +122,12 @@ export const VillaBooking = () => {
       setIsSubmitting(false);
     }
   };
+
+  //Console logs for debugging
+  console.log('EMAILJS_USER_ID:', process.env.NEXT_PUBLIC_EMAILJS_USER_ID);
+console.log('EMAILJS_SERVICE_ID:', process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID);
+console.log('EMAILJS_TEMPLATE_ID:', process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID);
+
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
