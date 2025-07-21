@@ -21,12 +21,47 @@ export const VillaBooking = () => {
     message: "",
   });
 
+  type FormFields = keyof typeof form;
+  type Errors = {
+    [K in FormFields]?: string;
+  };
+  const [errors, setErrors] = useState<Errors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const handleChange = (e) => {
     setForm({ ...form, [e.target.id]: e.target.value });
+    // Clear error when user starts typing
+    if (errors[e.target.id]) {
+      setErrors({ ...errors, [e.target.id]: "" });
+    }
+  };
+
+  const validateForm = () => {
+    const newErrors: Errors = {};
+    if (!form.firstName.trim()) newErrors.firstName = "First name is required";
+    if (!form.lastName.trim()) newErrors.lastName = "Last name is required";
+    if (!form.email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/^\S+@\S+\.\S+$/.test(form.email)) {
+      newErrors.email = "Email is invalid";
+    }
+    if (!form.phone.trim()) newErrors.phone = "Phone number is required";
+    if (!form.checkIn) newErrors.checkIn = "Check-in date is required";
+    if (!form.checkOut) newErrors.checkOut = "Check-out date is required";
+    if (!form.guests) newErrors.guests = "Number of guests is required";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
+    setIsSubmitting(true);
     try {
       await addDoc(collection(db, "inquiries"), {
         ...form,
@@ -43,9 +78,12 @@ export const VillaBooking = () => {
         guests: "",
         message: "",
       });
+      setErrors({});
     } catch (err) {
       console.error("Error:", err);
       alert("Failed to send inquiry. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -163,7 +201,7 @@ export const VillaBooking = () => {
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName" className="font-inter text-sm font-medium">
-                    First Name
+                    First Name *
                   </Label>
                   <Input
                     id="firstName"
@@ -171,11 +209,13 @@ export const VillaBooking = () => {
                     onChange={handleChange}
                     placeholder="Enter your first name"
                     className="font-inter"
+                    required
                   />
+                  {errors.firstName && <p className="text-sm text-red-500">{errors.firstName}</p>}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="lastName" className="font-inter text-sm font-medium">
-                    Last Name
+                    Last Name *
                   </Label>
                   <Input
                     id="lastName"
@@ -183,13 +223,15 @@ export const VillaBooking = () => {
                     onChange={handleChange}
                     placeholder="Enter your last name"
                     className="font-inter"
+                    required
                   />
+                  {errors.lastName && <p className="text-sm text-red-500">{errors.lastName}</p>}
                 </div>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="email" className="font-inter text-sm font-medium">
-                  Email Address
+                  Email Address *
                 </Label>
                 <Input
                   id="email"
@@ -198,12 +240,14 @@ export const VillaBooking = () => {
                   onChange={handleChange}
                   placeholder="Enter your email"
                   className="font-inter"
+                  required
                 />
+                {errors.email && <p className="text-sm text-red-500">{errors.email}</p>}
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="phone" className="font-inter text-sm font-medium">
-                  Phone Number
+                  Phone Number *
                 </Label>
                 <Input
                   id="phone"
@@ -212,13 +256,15 @@ export const VillaBooking = () => {
                   onChange={handleChange}
                   placeholder="Enter your phone number"
                   className="font-inter"
+                  required
                 />
+                {errors.phone && <p className="text-sm text-red-500">{errors.phone}</p>}
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="checkIn" className="font-inter text-sm font-medium">
-                    Check-in Date
+                    Check-in Date *
                   </Label>
                   <Input
                     id="checkIn"
@@ -226,11 +272,13 @@ export const VillaBooking = () => {
                     value={form.checkIn}
                     onChange={handleChange}
                     className="font-inter"
+                    required
                   />
+                  {errors.checkIn && <p className="text-sm text-red-500">{errors.checkIn}</p>}
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="checkOut" className="font-inter text-sm font-medium">
-                    Check-out Date
+                    Check-out Date *
                   </Label>
                   <Input
                     id="checkOut"
@@ -238,13 +286,15 @@ export const VillaBooking = () => {
                     value={form.checkOut}
                     onChange={handleChange}
                     className="font-inter"
+                    required
                   />
+                  {errors.checkOut && <p className="text-sm text-red-500">{errors.checkOut}</p>}
                 </div>
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="guests" className="font-inter text-sm font-medium">
-                  Number of Guests
+                  Number of Guests *
                 </Label>
                 <Input
                   id="guests"
@@ -255,7 +305,9 @@ export const VillaBooking = () => {
                   onChange={handleChange}
                   placeholder="How many guests?"
                   className="font-inter"
+                  required
                 />
+                {errors.guests && <p className="text-sm text-red-500">{errors.guests}</p>}
               </div>
 
               <div className="space-y-2">
@@ -271,8 +323,14 @@ export const VillaBooking = () => {
                 />
               </div>
 
-              <Button variant="luxury" size="lg" className="w-full font-inter font-medium" type="submit">
-                Send Inquiry
+              <Button 
+                variant="luxury" 
+                size="lg" 
+                className="w-full font-inter font-medium" 
+                type="submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Sending..." : "Send Inquiry"}
               </Button>
             </form>
           </Card>
