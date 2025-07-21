@@ -21,7 +21,7 @@ const VillaRankings = () => {
       rating: 4.9,
       reviews: 127,
       badge: "Certificate of Excellence",
-      link: "https://tripadvisor.com/property-link",
+      link: "https://www.tripadvisor.com/",
       logo: tripAdvisorLogo,
       color: "from-green-500 to-green-600"
     },
@@ -30,7 +30,7 @@ const VillaRankings = () => {
       rating: 9.4,
       reviews: 89,
       badge: "Guest Favorite",
-      link: "https://booking.com/property-link",
+      link: "https://www.booking.com/",
       logo: bookingLogo,
       color: "from-blue-500 to-blue-600"
     },
@@ -39,7 +39,7 @@ const VillaRankings = () => {
       rating: 4.95,
       reviews: 156,
       badge: "Superhost",
-      link: "https://airbnb.com/property-link",
+      link: "https://www.airbnb.com/",
       logo: airbnbLogo,
       color: "from-pink-500 to-red-500"
     }
