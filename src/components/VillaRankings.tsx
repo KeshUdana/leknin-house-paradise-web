@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import bookingLogo from '../assets/bookingcom-1.svg';
 import tripAdvisorLogo from '../assets/tripadvisor-seeklogo.png';
 import airbnbLogo from '../assets/airbnb.svg';
+import wavesWatermark from "@/assets/waves-watermark.png";
+
 
 const VillaRankings = () => {
   const rankings = [
@@ -36,6 +38,7 @@ const VillaRankings = () => {
   ];
 
   return (
+     
     <section className="py-16 bg-gradient-to-br from-background via-background/95 to-accent/5">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
@@ -46,6 +49,11 @@ const VillaRankings = () => {
             Top-rated across all major booking platforms
           </p>
         </div>
+        {/* Watermark Overlay */}
+      <div 
+        className="absolute inset-0 z-5 opacity-10 bg-no-repeat bg-center bg-contain pointer-events-none"
+        style={{ backgroundImage: `url(${wavesWatermark})` }}
+      />
 
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {rankings.map((ranking, index) => (
