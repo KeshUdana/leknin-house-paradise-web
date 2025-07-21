@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -5,8 +6,49 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar, MessageCircle, Phone, Mail, Users, MapPin } from "lucide-react";
 import wavesWatermark from "@/assets/waves-watermark.png";
+import { db } from "@/lib/firebase";
+import { collection, addDoc } from "firebase/firestore";
 
 export const VillaBooking = () => {
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    checkIn: "",
+    checkOut: "",
+    guests: "",
+    message: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.id]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await addDoc(collection(db, "inquiries"), {
+        ...form,
+        timestamp: new Date(),
+      });
+      alert("Inquiry sent successfully!");
+      setForm({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        checkIn: "",
+        checkOut: "",
+        guests: "",
+        message: "",
+      });
+    } catch (err) {
+      console.error("Error:", err);
+      alert("Failed to send inquiry. Please try again.");
+    }
+  };
+
   return (
     <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
       {/* Watermark Background */}
@@ -17,7 +59,7 @@ export const VillaBooking = () => {
           filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
         }}
       />
-      
+
       <div className="relative z-10 container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Contact Information */}
@@ -116,8 +158,8 @@ export const VillaBooking = () => {
             <h3 className="font-playfair text-2xl font-bold text-foreground mb-6">
               Inquiry Form
             </h3>
-            
-            <form className="space-y-6">
+
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="firstName" className="font-inter text-sm font-medium">
@@ -125,6 +167,8 @@ export const VillaBooking = () => {
                   </Label>
                   <Input
                     id="firstName"
+                    value={form.firstName}
+                    onChange={handleChange}
                     placeholder="Enter your first name"
                     className="font-inter"
                   />
@@ -135,6 +179,8 @@ export const VillaBooking = () => {
                   </Label>
                   <Input
                     id="lastName"
+                    value={form.lastName}
+                    onChange={handleChange}
                     placeholder="Enter your last name"
                     className="font-inter"
                   />
@@ -148,6 +194,8 @@ export const VillaBooking = () => {
                 <Input
                   id="email"
                   type="email"
+                  value={form.email}
+                  onChange={handleChange}
                   placeholder="Enter your email"
                   className="font-inter"
                 />
@@ -160,6 +208,8 @@ export const VillaBooking = () => {
                 <Input
                   id="phone"
                   type="tel"
+                  value={form.phone}
+                  onChange={handleChange}
                   placeholder="Enter your phone number"
                   className="font-inter"
                 />
@@ -173,6 +223,8 @@ export const VillaBooking = () => {
                   <Input
                     id="checkIn"
                     type="date"
+                    value={form.checkIn}
+                    onChange={handleChange}
                     className="font-inter"
                   />
                 </div>
@@ -183,6 +235,8 @@ export const VillaBooking = () => {
                   <Input
                     id="checkOut"
                     type="date"
+                    value={form.checkOut}
+                    onChange={handleChange}
                     className="font-inter"
                   />
                 </div>
@@ -197,6 +251,8 @@ export const VillaBooking = () => {
                   type="number"
                   min="1"
                   max="8"
+                  value={form.guests}
+                  onChange={handleChange}
                   placeholder="How many guests?"
                   className="font-inter"
                 />
@@ -208,12 +264,14 @@ export const VillaBooking = () => {
                 </Label>
                 <Textarea
                   id="message"
+                  value={form.message}
+                  onChange={handleChange}
                   placeholder="Tell us about any special requirements or requests..."
                   className="font-inter min-h-[100px]"
                 />
               </div>
 
-              <Button variant="luxury" size="lg" className="w-full font-inter font-medium">
+              <Button variant="luxury" size="lg" className="w-full font-inter font-medium" type="submit">
                 Send Inquiry
               </Button>
             </form>
