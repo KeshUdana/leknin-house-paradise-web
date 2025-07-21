@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Calendar } from "lucide-react";
 
@@ -7,6 +7,8 @@ export const VillaNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [isAtTop, setIsAtTop] = useState(true);
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,14 +37,14 @@ export const VillaNavigation = () => {
   }, [isMenuOpen]);
 
   const navItems = [
-    { label: "Home", href: "#home", isExternal: false },
+    { label: "Home", href: isHomePage ? "#home" : "/", isExternal: !isHomePage },
     { label: "About", href: "/about", isExternal: true },
-    { label: "Gallery", href: "#gallery", isExternal: false },
-    { label: "Amenities", href: "#amenities", isExternal: false },
-    { label: "Activities", href: "#activities", isExternal: false },
-    { label: "Location", href: "#location", isExternal: false },
-    { label: "Testimonials", href: "#testimonials", isExternal: false },
-    { label: "Contact", href: "#contact", isExternal: false },
+    { label: "Gallery", href: isHomePage ? "#gallery" : "/#gallery", isExternal: !isHomePage },
+    { label: "Amenities", href: isHomePage ? "#amenities" : "/#amenities", isExternal: !isHomePage },
+    { label: "Activities", href: isHomePage ? "#activities" : "/#activities", isExternal: !isHomePage },
+    { label: "Location", href: isHomePage ? "#location" : "/#location", isExternal: !isHomePage },
+    { label: "Testimonials", href: isHomePage ? "#testimonials" : "/#testimonials", isExternal: !isHomePage },
+    { label: "Contact", href: isHomePage ? "#contact" : "/#contact", isExternal: !isHomePage },
   ];
 
   return (
