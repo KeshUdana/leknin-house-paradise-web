@@ -174,7 +174,7 @@ const sendEmail = async () => {
                     <h4 className="font-inter font-semibold text-foreground mb-1">
                       WhatsApp
                     </h4>
-                    <p className="text-muted-foreground">+94 77 123 4567</p>
+                    <p className="text-muted-foreground">+94 77 240 4696</p>
                     <Button variant="link" className="p-0 h-auto font-inter text-sm text-primary">
                       Send Message
                     </Button>
@@ -191,7 +191,7 @@ const sendEmail = async () => {
                     <h4 className="font-inter font-semibold text-foreground mb-1">
                       Call Us
                     </h4>
-                    <p className="text-muted-foreground">+94 77 123 4567</p>
+                    <p className="text-muted-foreground">+94 77 240 4696</p>
                     <Button variant="link" className="p-0 h-auto font-inter text-sm text-primary">
                       Call Now
                     </Button>
