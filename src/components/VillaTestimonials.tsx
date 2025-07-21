@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Star, Quote } from "lucide-react";
+import palmWatermark from "@/assets/palm-watermark.png";
 
 export const VillaTestimonials = () => {
   const testimonials = [
@@ -36,8 +37,14 @@ export const VillaTestimonials = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-br from-muted/20 via-background to-accent/5">
-      <div className="container mx-auto px-4">
+    <section className="relative py-20 bg-gradient-to-br from-muted/20 via-background to-accent/5">
+      {/* Watermark Background */}
+      <div 
+        className="absolute inset-0 opacity-5 bg-no-repeat bg-right bg-contain pointer-events-none"
+        style={{ backgroundImage: `url(${palmWatermark})` }}
+      />
+      
+      <div className="relative z-10 container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">

@@ -5,6 +5,7 @@ import villaHero from "@/assets/villa-hero.jpg";
 import villaPool from "@/assets/villa-pool.jpg";
 import villaInterior from "@/assets/villa-interior.jpg";
 import beachSunset from "@/assets/beach-sunset.jpg";
+import wavesWatermark from "@/assets/waves-watermark.png";
 
 const villaSlides = [
   {
@@ -105,6 +106,12 @@ export const VillaHero = () => {
       >
         <ChevronRight className="h-6 w-6 text-white" />
       </button>
+
+      {/* Watermark Overlay */}
+      <div 
+        className="absolute inset-0 z-5 opacity-10 bg-no-repeat bg-center bg-contain pointer-events-none"
+        style={{ backgroundImage: `url(${wavesWatermark})` }}
+      />
 
       {/* Hero Content */}
       <div className="relative z-10 h-full flex items-center justify-center text-center px-4 pt-16 pb-20">
