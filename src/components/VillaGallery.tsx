@@ -7,6 +7,7 @@ import villaHero from "@/assets/villa-hero.jpg";
 import villaPool from "@/assets/villa-pool.jpg";
 import villaInterior from "@/assets/villa-interior.jpg";
 import beachSunset from "@/assets/beach-sunset.jpg";
+import palmWatermark from "@/assets/palm-watermark.png";
 
 export const VillaGallery = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,8 +36,17 @@ export const VillaGallery = () => {
   ];
 
   return (
-    <section className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section className="relative py-20 bg-muted/30">
+      {/* Watermark Background */}
+      <div 
+        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-center bg-contain pointer-events-none"
+        style={{ 
+          backgroundImage: `url(${palmWatermark})`,
+          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
+        }}
+      />
+      
+      <div className="relative z-10 container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">

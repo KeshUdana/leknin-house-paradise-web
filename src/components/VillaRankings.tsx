@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import bookingLogo from '../assets/bookingcom-1.svg';
 import tripAdvisorLogo from '../assets/tripadvisor-seeklogo.png';
 import airbnbLogo from '../assets/airbnb.svg';
+import palmWatermark from "@/assets/palm-watermark.png";
 
 const VillaRankings = () => {
   const rankings = [
@@ -36,8 +37,17 @@ const VillaRankings = () => {
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-br from-background via-background/95 to-accent/5">
-      <div className="container mx-auto px-4">
+    <section className="relative py-16 bg-gradient-to-br from-background via-background/95 to-accent/5">
+      {/* Watermark Background */}
+      <div 
+        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-right bg-contain pointer-events-none"
+        style={{ 
+          backgroundImage: `url(${palmWatermark})`,
+          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
+        }}
+      />
+      
+      <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
             Recognized Excellence
