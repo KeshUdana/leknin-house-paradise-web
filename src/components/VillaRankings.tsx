@@ -4,8 +4,18 @@ import bookingLogo from '../assets/bookingcom-1.svg';
 import tripAdvisorLogo from '../assets/tripadvisor-seeklogo.png';
 import airbnbLogo from '../assets/airbnb.svg';
 
+interface Ranking {
+  platform: string;
+  rating: number;
+  reviews: number;
+  badge: string;
+  link: string;
+  logo: string;
+  color: string;
+}
+
 const VillaRankings = () => {
-  const rankings = [
+  const rankings: Ranking[] = [
     {
       platform: "TripAdvisor",
       rating: 4.9,
@@ -15,7 +25,7 @@ const VillaRankings = () => {
       logo: tripAdvisorLogo,
       color: "from-green-500 to-green-600"
     },
-   {
+    {
       platform: "Booking.com",
       rating: 9.4,
       reviews: 89,
@@ -23,7 +33,7 @@ const VillaRankings = () => {
       link: "https://booking.com/property-link",
       logo: bookingLogo,
       color: "from-blue-500 to-blue-600"
-},
+    },
     {
       platform: "Airbnb",
       rating: 4.95,
@@ -48,20 +58,19 @@ const VillaRankings = () => {
         </div>
       
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {rankings.map((ranking, index) => (
+          {rankings.map((ranking) => (
             <div
               key={ranking.platform}
               className="group relative bg-card/80 backdrop-blur-sm border border-border/50 rounded-2xl p-8 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
             >
               {/* Platform Logo */}
-<div className="mb-4 flex justify-center items-center h-10">
-  {typeof ranking.logo === "string" && ranking.logo.includes("assets") ? (
-    <img src={ranking.logo} alt={`${ranking.platform} logo`} className="h-8 object-contain" />
-  ) : (
-    <span className="text-4xl">{ranking.logo}</span>
-  )}
-</div>
-
+              <div className="mb-4 flex justify-center items-center h-10">
+                <img 
+                  src={ranking.logo} 
+                  alt={`${ranking.platform} logo`} 
+                  className="h-8 object-contain" 
+                />
+              </div>
               
               {/* Platform Name */}
               <h3 className="text-xl font-bold text-foreground mb-2">
@@ -71,7 +80,7 @@ const VillaRankings = () => {
               {/* Rating */}
               <div className="flex items-center justify-center gap-2 mb-3">
                 <span className="text-3xl font-bold text-foreground">
-                  {ranking.rating}
+                  {ranking.platform === "Booking.com" ? ranking.rating : ranking.rating.toFixed(1)}
                 </span>
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
