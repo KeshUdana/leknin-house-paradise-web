@@ -4,11 +4,21 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar, MessageCircle, Phone, Mail, Users, MapPin } from "lucide-react";
+import wavesWatermark from "@/assets/waves-watermark.png";
 
 export const VillaBooking = () => {
   return (
-    <section className="py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
-      <div className="container mx-auto px-4">
+    <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
+      {/* Watermark Background */}
+      <div 
+        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-right-bottom bg-contain pointer-events-none"
+        style={{ 
+          backgroundImage: `url(${wavesWatermark})`,
+          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
+        }}
+      />
+      
+      <div className="relative z-10 container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Contact Information */}
           <div>

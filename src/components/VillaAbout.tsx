@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Waves, TreePine, Utensils, Car, Wifi, Wind } from "lucide-react";
 import villaInterior from "@/assets/villa-interior.jpg";
+import leavesWatermark from "@/assets/leaves-watermark.png";
 
 export const VillaAbout = () => {
   const amenities = [
@@ -38,8 +39,17 @@ export const VillaAbout = () => {
   ];
 
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section className="relative py-20 bg-background">
+      {/* Watermark Background */}
+      <div 
+        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-left-top bg-contain pointer-events-none"
+        style={{ 
+          backgroundImage: `url(${leavesWatermark})`,
+          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
+        }}
+      />
+      
+      <div className="relative z-10 container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Content */}
           <div>

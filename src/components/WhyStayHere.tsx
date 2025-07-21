@@ -46,8 +46,11 @@ export const WhyStayHere = () => {
     <section className="relative py-20 bg-gradient-to-br from-background via-muted/20 to-background">
       {/* Watermark Background */}
       <div 
-        className="absolute inset-0 opacity-5 bg-no-repeat bg-left bg-contain pointer-events-none"
-        style={{ backgroundImage: `url(${leavesWatermark})` }}
+        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-left bg-contain pointer-events-none"
+        style={{ 
+          backgroundImage: `url(${leavesWatermark})`,
+          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
+        }}
       />
       
       <div className="relative z-10 container mx-auto px-4">

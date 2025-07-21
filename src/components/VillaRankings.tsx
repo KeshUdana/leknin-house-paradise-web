@@ -3,8 +3,6 @@ import { Button } from "@/components/ui/button";
 import bookingLogo from '../assets/bookingcom-1.svg';
 import tripAdvisorLogo from '../assets/tripadvisor-seeklogo.png';
 import airbnbLogo from '../assets/airbnb.svg';
-import wavesWatermark from "@/assets/waves-watermark.png";
-
 
 const VillaRankings = () => {
   const rankings = [
@@ -38,7 +36,6 @@ const VillaRankings = () => {
   ];
 
   return (
-     
     <section className="py-16 bg-gradient-to-br from-background via-background/95 to-accent/5">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
