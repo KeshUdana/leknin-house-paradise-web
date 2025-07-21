@@ -206,9 +206,9 @@ const sendEmail = async () => {
                   </div>
                   <div>
                     <h4 className="font-inter font-semibold text-foreground mb-1">
-                      Email
+                      Email Us
                     </h4>
-                    <p className="text-muted-foreground">info@lekninhouse.com</p>
+                    <p className="text-muted-foreground">helloleknin@gmail.com</p>
                     <Button variant="link" className="p-0 h-auto font-inter text-sm text-primary">
                       Send Email
                     </Button>
@@ -242,7 +242,7 @@ const sendEmail = async () => {
           {/* Booking Form */}
           <Card className="p-8 border-0 bg-card shadow-floating">
             <h3 className="font-playfair text-2xl font-bold text-foreground mb-6">
-              Inquiry Form
+              Book your stay
             </h3>
 
             <form onSubmit={handleSubmit} className="space-y-6">
