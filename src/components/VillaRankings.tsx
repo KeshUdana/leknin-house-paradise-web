@@ -46,12 +46,7 @@ const VillaRankings = () => {
             Top-rated across all major booking platforms
           </p>
         </div>
-        {/* Watermark Overlay */}
-      <div 
-        className="absolute inset-0 z-5 opacity-10 bg-no-repeat bg-center bg-contain pointer-events-none"
-        style={{ backgroundImage: `url(${wavesWatermark})` }}
-      />
-
+      
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {rankings.map((ranking, index) => (
             <div

@@ -134,11 +134,7 @@ export const LocalAttractions = () => {
               ))}
             </div>
           </div>
- {/* Watermark Overlay */}
-      <div 
-        className="absolute inset-0 z-5 opacity-10 bg-no-repeat bg-center bg-contain pointer-events-none"
-        style={{ backgroundImage: `url(${wavesWatermark})` }}
-      />
+
           {/* CTA Card */}
           <Card className="p-8 border-0 bg-gradient-hero text-white shadow-floating">
             <div className="text-center">
@@ -149,11 +145,7 @@ export const LocalAttractions = () => {
                 Our concierge service can help you arrange tours, activities, and 
                 experiences to make your stay unforgettable.
               </p>
-               {/* Watermark Overlay */}
-      <div 
-        className="absolute inset-0 z-5 opacity-10 bg-no-repeat bg-center bg-contain pointer-events-none"
-        style={{ backgroundImage: `url(${wavesWatermark})` }}
-      />
+              
               <Button variant="villa" size="lg" className="font-inter font-medium">
                 Contact Concierge
               </Button>
