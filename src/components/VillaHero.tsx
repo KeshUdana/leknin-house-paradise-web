@@ -81,8 +81,9 @@ export const VillaHero = () => {
             >
               <img
                 src={slide.image}
-                alt={slide.title}
+                alt={`${slide.title} - Luxury villa in Mirissa, Sri Lanka`}
                 className="w-full h-full object-cover"
+                loading={index === 0 ? "eager" : "lazy"}
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40" />
             </div>

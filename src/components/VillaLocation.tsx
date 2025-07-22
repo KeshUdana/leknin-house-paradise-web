@@ -1,5 +1,5 @@
 import { MapPin, Car, Waves, Camera, Utensils, TreePine } from "lucide-react";
-import wavesWatermark from "@/assets/waves-watermark.png";
+
 
 export const VillaLocation = () => {
   const activities = [
@@ -32,14 +32,8 @@ export const VillaLocation = () => {
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-background to-muted/30">
-      {/* Watermark Background */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-left bg-contain pointer-events-none"
-        style={{ 
-          backgroundImage: `url(${wavesWatermark})`,
-          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
-        }}
-      />
+      {/* CSS decorative elements */}
+      <div className="absolute top-16 right-16 w-40 h-20 bg-gradient-to-r from-primary/8 to-transparent rounded-full blur-2xl pointer-events-none" />
       
       <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-16">

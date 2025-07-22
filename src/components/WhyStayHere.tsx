@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Heart, Compass, Palmtree, Crown, Sunset, Waves } from "lucide-react";
-import leavesWatermark from "@/assets/leaves-watermark.png";
+
 
 export const WhyStayHere = () => {
   const reasons = [
@@ -44,14 +44,8 @@ export const WhyStayHere = () => {
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-background via-muted/20 to-background">
-      {/* Watermark Background */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-left bg-contain pointer-events-none"
-        style={{ 
-          backgroundImage: `url(${leavesWatermark})`,
-          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
-        }}
-      />
+      {/* CSS decorative elements */}
+      <div className="absolute bottom-20 left-20 w-44 h-22 bg-gradient-to-r from-accent/8 to-transparent rounded-full blur-2xl pointer-events-none" />
       
       <div className="relative z-10 container mx-auto px-4">
         {/* Section Header */}

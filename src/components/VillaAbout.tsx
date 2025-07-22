@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Waves, TreePine, Utensils, Car, Wifi, Wind } from "lucide-react";
 import villaInterior from "@/assets/villa-interior.jpg";
-import leavesWatermark from "@/assets/leaves-watermark.png";
+
 
 export const VillaAbout = () => {
   const amenities = [
@@ -40,14 +40,8 @@ export const VillaAbout = () => {
 
   return (
     <section className="relative py-20 bg-background">
-      {/* Watermark Background */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-left-top bg-contain pointer-events-none"
-        style={{ 
-          backgroundImage: `url(${leavesWatermark})`,
-          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
-        }}
-      />
+      {/* CSS decorative elements */}
+      <div className="absolute top-20 left-20 w-28 h-28 bg-primary/8 rounded-full blur-2xl pointer-events-none" />
       
       <div className="relative z-10 container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -87,8 +81,9 @@ Framed by the golden blossoms of the Ehela tree, Leknin House is more than a vil
             <div className="relative overflow-hidden rounded-2xl shadow-floating">
               <img
                 src={villaInterior}
-                alt="Leknin House Interior"
+                alt="Leknin House Interior - Luxury villa accommodation in Mirissa, Sri Lanka"
                 className="w-full h-[600px] object-cover"
+                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
             </div>

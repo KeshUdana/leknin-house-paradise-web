@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar, MessageCircle, Phone, Mail, Users, MapPin } from "lucide-react";
-import wavesWatermark from "@/assets/waves-watermark.png";
+
 import { db } from "@/lib/firebase";
 import { collection, addDoc } from "firebase/firestore";
 import emailjs from 'emailjs-com';
@@ -137,14 +137,9 @@ const sendEmail = async () => {
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
-      {/* Watermark Background */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-right-bottom bg-contain pointer-events-none"
-        style={{ 
-          backgroundImage: `url(${wavesWatermark})`,
-          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
-        }}
-      />
+      {/* CSS-only decorative elements */}
+      <div className="absolute top-10 left-20 w-40 h-20 bg-gradient-to-r from-primary/5 to-transparent rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute bottom-10 right-20 w-36 h-18 bg-gradient-to-l from-accent/5 to-transparent rounded-full blur-xl pointer-events-none" />
 
       <div className="relative z-10 container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-16 items-start">

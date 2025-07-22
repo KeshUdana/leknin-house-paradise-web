@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MapPin, Camera, Waves, Mountain, Utensils, Binoculars } from "lucide-react";
-import leavesWatermark from "@/assets/leaves-watermark.png";
+
 
 export const LocalAttractions = () => {
   const attractions = [
@@ -62,14 +62,8 @@ export const LocalAttractions = () => {
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-background via-primary/5 to-background">
-      {/* Watermark Background */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] bg-no-repeat bg-center bg-contain pointer-events-none"
-        style={{ 
-          backgroundImage: `url(${leavesWatermark})`,
-          filter: 'sepia(100%) saturate(200%) hue-rotate(200deg) brightness(0.8)'
-        }}
-      />
+      {/* CSS decorative elements */}
+      <div className="absolute top-20 right-20 w-32 h-32 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
       
       <div className="relative z-10 container mx-auto px-4">
         {/* Section Header */}
