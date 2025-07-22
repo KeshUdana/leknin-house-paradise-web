@@ -13,14 +13,14 @@ const villaSlides = [
     image: villaHero,
     title: "Leknin House",
     subtitle: "Your Private Paradise",
-    description: "Where Santorini elegance meets tropical paradise. Experience luxury redefined in Sri Lanka's southern coast.",
+    description: "Experience the southern coast in the Sri Lankan way.",
     features: ["Private Pool", "Beach Access", "Chef Service"]
   },
   {
     id: 2,
     image: villaPool,
-    title: "Infinity Pool Villa",
-    subtitle: "Endless Ocean Views",
+    title: "Private Pool Villa",
+    subtitle: "Sea Spray and a tan",
     description: "Dive into luxury with our infinity pool overlooking the Indian Ocean. Pure bliss awaits.",
     features: ["Infinity Pool", "Ocean Views", "Pool Bar"]
   },
@@ -36,7 +36,7 @@ const villaSlides = [
     id: 4,
     image: beachSunset,
     title: "Beachfront Bliss",
-    subtitle: "Sunset Paradise",
+    subtitle: "Sunset Paradise and Sea Breeze",
     description: "Wake up to stunning sunrises and end your day with magical sunsets on pristine beaches.",
     features: ["Private Beach", "Sunset Views", "Water Sports"]
   }
@@ -130,17 +130,6 @@ export const VillaHero = () => {
             <p className="font-inter text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
               {currentVilla.description}
             </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button variant="luxury" size="lg" className="font-inter font-medium">
-              <Calendar className="h-5 w-5" />
-              Book Your Stay
-            </Button>
-            <Button variant="villa" size="lg" className="font-inter font-medium">
-              <Users className="h-5 w-5" />
-              Virtual Tour
-            </Button>
           </div>
 
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 text-white/80 font-inter text-sm mb-8">

@@ -15,14 +15,14 @@ export const VillaTestimonials = () => {
       name: "Emma Thompson",
       location: "Sydney, Australia",
       rating: 5,
-      text: "The perfect blend of luxury and tranquility. The staff was amazing, the chef service was outstanding, and the villa itself is a masterpiece. This was the most relaxing vacation we've ever had.",
+      text: "The perfect blend of luxury and tranquility.This was the most relaxing vacation we've ever had.",
       date: "November 2023"
     },
     {
       name: "David & Lisa Chen",
       location: "Singapore",
       rating: 5,
-      text: "Leknin House is a true gem! The Santorini-style architecture combined with the tropical surroundings creates an unforgettable atmosphere. The pool area is spectacular, and the beach access is perfect.",
+      text: "Leknin House is a true gem!",
       date: "October 2023"
     }
   ];

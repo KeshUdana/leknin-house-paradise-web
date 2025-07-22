@@ -46,8 +46,50 @@ export const LocalAttractions = () => {
       description: "Famous for stilt fishermen",
       distance: "8 km away",
       gradient: "bg-gradient-ocean"
-    }
-  ];
+    },
+    {
+    icon: Mountain,
+    title: "Mulkirigala Monastery",
+    description: "Half-hour drive to a rock temple with ancient frescoes",
+    distance: "30 min drive",
+    gradient: "bg-gradient-hero"
+  },
+  {
+    icon: Camera,
+    title: "Galle Fort",
+    description: "Charming colonial fort town with vibrant history",
+    distance: "90 min drive",
+    gradient: "bg-gradient-sunset"
+  },
+  {
+    icon: Waves,
+    title: "Weligama Beach",
+    description: "Great spot for beginners to learn surfing",
+    distance: "45 min drive",
+    gradient: "bg-gradient-ocean"
+  },
+  {
+    icon: Binoculars,
+    title: "Yala & Udawalawe Safari",
+    description: "See wild elephants, leopards and other animals",
+    distance: "2–3 hr drive",
+    gradient: "bg-gradient-tropical"
+  },
+  {
+    icon: MapPin,
+    title: "Kataragama Temple",
+    description: "Sacred site for Buddhists and Hindus alike",
+    distance: "2.5 hr drive",
+    gradient: "bg-gradient-hero"
+  },
+  {
+    icon: Mountain,
+    title: "Ella & Neluwa",
+    description: "Explore scenic waterfalls and lush tea plantations",
+    distance: "2–3 hr drive",
+    gradient: "bg-gradient-sunset"
+  }
+];
 
   const activities = [
     "Surfing lessons at Mirissa Beach",
@@ -128,24 +170,7 @@ export const LocalAttractions = () => {
               ))}
             </div>
           </div>
-
-          {/* CTA Card */}
-          <Card className="p-8 border-0 bg-gradient-hero text-white shadow-floating">
-            <div className="text-center">
-              <h4 className="font-playfair text-2xl font-bold mb-4">
-                Plan Your Adventure
-              </h4>
-              <p className="font-inter text-white/90 mb-6">
-                Our concierge service can help you arrange tours, activities, and 
-                experiences to make your stay unforgettable.
-              </p>
-              
-              <Button variant="villa" size="lg" className="font-inter font-medium">
-                Contact Concierge
-              </Button>
-            </div>
-          </Card>
-        </div>
+          </div>
       </div>
     </section>
   );

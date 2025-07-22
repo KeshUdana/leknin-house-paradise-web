@@ -23,18 +23,6 @@ export const WhyStayHere = () => {
       gradient: "bg-gradient-tropical"
     },
     {
-      icon: Compass,
-      title: "Cultural Immersion",
-      description: "Experience authentic Sri Lankan culture, cuisine, and warm hospitality.",
-      gradient: "bg-gradient-ocean"
-    },
-    {
-      icon: Sunset,
-      title: "Breathtaking Views",
-      description: "Wake up to stunning sunrise views and end your day with magical sunsets.",
-      gradient: "bg-gradient-sunset"
-    },
-    {
       icon: Waves,
       title: "Ocean Access",
       description: "Direct beach access for swimming, surfing, and water sports adventures.",
@@ -85,20 +73,6 @@ export const WhyStayHere = () => {
               </div>
             </Card>
           ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center mt-16">
-          <div className="inline-flex items-center gap-4 p-6 bg-gradient-hero rounded-2xl text-white shadow-floating">
-            <div>
-              <h3 className="font-playfair text-2xl font-bold mb-2">
-                Ready for Your Dream Vacation?
-              </h3>
-              <p className="font-inter text-white/90">
-                Book your stay and experience the magic of Leknin House
-              </p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

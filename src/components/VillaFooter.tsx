@@ -12,8 +12,7 @@ export const VillaFooter = () => {
               Leknin House
             </h3>
             <p className="font-inter text-white/80 mb-6 leading-relaxed">
-              Experience the perfect blend of Santorini elegance and Sri Lankan 
-              tropical luxury at our exclusive villa retreat.
+              Experience Sri Lankan tropical luxury at our exclusive villa retreat.
             </p>
             <div className="flex items-center gap-4">
               <Button variant="villa" size="icon">
@@ -79,26 +78,6 @@ export const VillaFooter = () => {
               ))}
             </div>
           </div>
-
-          {/* Newsletter */}
-          <div>
-            <h4 className="font-inter font-semibold text-lg mb-4">
-              Stay Updated
-            </h4>
-            <p className="font-inter text-white/80 text-sm mb-4">
-              Subscribe to receive special offers and updates about Leknin House.
-            </p>
-            <div className="space-y-3">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-md text-white placeholder-white/60 font-inter text-sm focus:outline-none focus:ring-2 focus:ring-accent"
-              />
-              <Button variant="luxury" size="sm" className="w-full font-inter font-medium">
-                Subscribe
-              </Button>
-            </div>
-          </div>
         </div>
 
         {/* Bottom Bar */}
@@ -118,6 +97,12 @@ export const VillaFooter = () => {
                 Cancellation Policy
               </a>
             </div>
+            <div>
+  <a href="https://www.zoltraai.site/" className="font-inter text-white/60 hover:text-accent transition-colors text-[10px]">
+    Developed by ZoltraAI
+  </a>
+</div>
+
           </div>
         </div>
       </div>

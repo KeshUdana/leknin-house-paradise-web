@@ -2,49 +2,10 @@ import { MapPin, Car, Waves, Camera, Utensils, TreePine } from "lucide-react";
 
 
 export const VillaLocation = () => {
-  const activities = [
-    {
-      icon: Waves,
-      title: "Surfing & Beach",
-      description: "World-class surfing spots and pristine beaches just minutes away"
-    },
-    {
-      icon: Camera,
-      title: "Whale Watching",
-      description: "Mirissa whale watching tours - see blue whales and dolphins"
-    },
-    {
-      icon: TreePine,
-      title: "Nature Reserves",
-      description: "Explore Yala National Park and Bundala Bird Sanctuary"
-    },
-    {
-      icon: Utensils,
-      title: "Local Cuisine",
-      description: "Fresh seafood, authentic Sri Lankan dishes, and beachside dining"
-    },
-    {
-      icon: Car,
-      title: "Cultural Sites",
-      description: "Visit Mulkirigala Temple and historic Galle Fort"
-    }
-  ];
 
   return (
     <section className="relative py-20 bg-gradient-to-br from-background to-muted/30">
-      {/* CSS decorative elements */}
-      <div className="absolute top-16 right-16 w-40 h-20 bg-gradient-to-r from-primary/8 to-transparent rounded-full blur-2xl pointer-events-none" />
       
-      <div className="relative z-10 container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Discover Tangalle
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Located in Sri Lanka's stunning southern coast, Tangalle offers pristine beaches, 
-            incredible wildlife, and unforgettable experiences right at your doorstep.
-          </p>
-        </div>
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
           {/* Map Section */}
@@ -79,33 +40,6 @@ export const VillaLocation = () => {
             </div>
           </div>
 
-          {/* Activities Section */}
-          <div className="order-1 lg:order-2">
-            <h3 className="font-playfair text-2xl sm:text-3xl font-bold text-foreground mb-6 lg:mb-8">
-              Amazing Experiences Nearby
-            </h3>
-            
-            <div className="grid gap-4 sm:gap-6">
-              {activities.map((activity, index) => (
-                <div 
-                  key={index}
-                  className="flex items-start gap-4 p-4 sm:p-6 bg-white/80 backdrop-blur-sm rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
-                >
-                  <div className="bg-primary/10 p-3 rounded-lg flex-shrink-0">
-                    <activity.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-inter font-semibold text-lg text-foreground mb-2">
-                      {activity.title}
-                    </h4>
-                    <p className="text-muted-foreground text-sm sm:text-base">
-                      {activity.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Distance Info */}
@@ -128,7 +62,6 @@ export const VillaLocation = () => {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
   );
 };
