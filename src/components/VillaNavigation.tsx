@@ -62,7 +62,7 @@ export const VillaNavigation = () => {
  <img
   src={logoIcon}
   alt="Leknin House Logo"
-  className="h-12 w-auto object-contain"
+  className="h-16 w-auto object-contain"
 />
 
 </div>
