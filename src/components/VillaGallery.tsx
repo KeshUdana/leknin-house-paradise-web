@@ -36,7 +36,7 @@ export const VillaGallery = () => {
   ];
 
   return (
-    <section className="relative py-20 bg-muted/30">
+    <section className="relative py-20 bg-muted/30 watermark-tropical">
       {/* CSS decorative elements */}
       <div className="absolute bottom-20 left-10 w-36 h-36 bg-accent/8 rounded-full blur-3xl pointer-events-none" />
       

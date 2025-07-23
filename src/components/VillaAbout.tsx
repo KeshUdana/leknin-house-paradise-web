@@ -39,7 +39,7 @@ export const VillaAbout = () => {
   ];
 
   return (
-    <section className="relative py-20 bg-background">
+    <section className="relative py-20 bg-background watermark-leaves">
       {/* CSS decorative elements */}
       <div className="absolute top-20 left-20 w-28 h-28 bg-primary/8 rounded-full blur-2xl pointer-events-none" />
       

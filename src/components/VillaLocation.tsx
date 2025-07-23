@@ -4,7 +4,7 @@ import { MapPin, Car, Waves, Camera, Utensils, TreePine } from "lucide-react";
 export const VillaLocation = () => {
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-background to-muted/30">
+    <section className="relative py-20 bg-gradient-to-br from-background to-muted/30 watermark-leaves">
       
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">

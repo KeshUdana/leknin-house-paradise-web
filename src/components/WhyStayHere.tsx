@@ -31,7 +31,7 @@ export const WhyStayHere = () => {
   ];
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-background via-muted/20 to-background">
+    <section className="relative py-20 bg-gradient-to-br from-background via-muted/20 to-background watermark-waves">
       {/* CSS decorative elements */}
       <div className="absolute bottom-20 left-20 w-44 h-22 bg-gradient-to-r from-accent/8 to-transparent rounded-full blur-2xl pointer-events-none" />
       

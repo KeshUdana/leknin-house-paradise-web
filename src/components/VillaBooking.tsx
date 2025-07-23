@@ -136,7 +136,7 @@ const sendEmail = async () => {
   
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
+    <section className="relative py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5 watermark-waves">
       {/* CSS-only decorative elements */}
       <div className="absolute top-10 left-20 w-40 h-20 bg-gradient-to-r from-primary/5 to-transparent rounded-full blur-2xl pointer-events-none" />
       <div className="absolute bottom-10 right-20 w-36 h-18 bg-gradient-to-l from-accent/5 to-transparent rounded-full blur-xl pointer-events-none" />

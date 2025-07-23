@@ -103,7 +103,7 @@ export const LocalAttractions = () => {
   ];
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-background via-primary/5 to-background">
+    <section className="relative py-20 bg-gradient-to-br from-background via-primary/5 to-background watermark-tropical">
       {/* CSS decorative elements */}
       <div className="absolute top-20 right-20 w-32 h-32 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
       

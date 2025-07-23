@@ -37,7 +37,7 @@ export const VillaTestimonials = () => {
   };
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-muted/20 via-background to-accent/5">
+    <section className="relative py-20 bg-gradient-to-br from-muted/20 via-background to-accent/5 watermark-leaves">
       {/* CSS decorative elements */}
       <div className="absolute top-20 right-20 w-32 h-32 bg-primary/6 rounded-full blur-3xl pointer-events-none" />
       
