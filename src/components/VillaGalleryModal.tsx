@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import villaHero from "@/assets/villa-hero.jpg";
-import villaPool from "@/assets/villa-pool.jpg";
-import villaInterior from "@/assets/villa-interior.jpg";
-import beachSunset from "@/assets/beach-sunset.jpg";
+import villaHero from "@/assets/exterior1.jpg";
+import villaPool from "@/assets/pool1.jpg";
+import villaInterior from "@/assets/interior2.jpg";
+import beachSunset from "@/assets/beach1.jpg";
 
 interface VillaGalleryModalProps {
   isOpen: boolean;
@@ -41,7 +41,22 @@ export const VillaGalleryModal = ({ isOpen, onClose }: VillaGalleryModalProps) =
       alt: "Beach Sunset",
       category: "Beach",
       description: "Breathtaking sunsets from your doorstep"
-    }
+    },
+      {
+      src: villaHero,
+      alt: "Leknin House Exterior",
+      category: "Exterior"
+    },
+    {
+      src: villaPool,
+      alt: "Private Pool Area",
+      category: "Pool"
+    },
+    {
+      src: villaInterior,
+      alt: "Villa Interior",
+      category: "Interior"
+    },
   ];
 
   const minSwipeDistance = 50;

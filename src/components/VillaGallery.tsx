@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Camera } from "lucide-react";
 import { VillaGalleryModal } from "./VillaGalleryModal";
-import villaHero from "@/assets/villa-hero.jpg";
-import villaPool from "@/assets/villa-pool.jpg";
-import villaInterior from "@/assets/villa-interior.jpg";
-import beachSunset from "@/assets/beach-sunset.jpg";
+import villaHero from "@/assets/exterior1.jpg";
+import villaPool from "@/assets/pool1.jpg";
+import villaInterior from "@/assets/interior2.jpg";
+import beachSunset from "@/assets/beach1.jpg";
 
 
 export const VillaGallery = () => {

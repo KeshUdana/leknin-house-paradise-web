@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, MapPin, Calendar, Users, ChevronLeft, ChevronRight } from "lucide-react";
-import villaHero from "@/assets/villa-hero.jpg";
-import villaPool from "@/assets/villa-pool.jpg";
-import villaInterior from "@/assets/villa-interior.jpg";
-import beachSunset from "@/assets/beach-sunset.jpg";
+import villaHero from "@/assets/exterior1.jpg";
+import villaPool from "@/assets/pool1.jpg";
+import villaInterior from "@/assets/interior2.jpg";
+import villabed from "@/assets/bed2.jpg";
+import beachSunset from "@/assets/beach1.jpg";
 
 
 const villaSlides = [
@@ -12,34 +13,37 @@ const villaSlides = [
     id: 1,
     image: villaHero,
     title: "Leknin House",
-    subtitle: "Your Private Paradise",
     description: "Experience the southern coast in the Sri Lankan way.",
-    features: ["Private Pool", "Beach Access", "Chef Service"]
+    
   },
   {
     id: 2,
     image: villaPool,
     title: "Private Pool Villa",
-    subtitle: "Sea Spray and a tan",
     description: "Dive into luxury with our infinity pool overlooking the Indian Ocean. Pure bliss awaits.",
-    features: ["Infinity Pool", "Ocean Views", "Pool Bar"]
+    
   },
   {
     id: 3,
     image: villaInterior,
     title: "Luxury Interiors",
-    subtitle: "Sophisticated Living",
     description: "Beautifully designed spaces with modern amenities and traditional Sri Lankan touches.",
-    features: ["Designer Furnishing", "Air Conditioning", "Premium Linens"]
+    
   },
   {
     id: 4,
     image: beachSunset,
     title: "Beachfront Bliss",
-    subtitle: "Sunset Paradise and Sea Breeze",
     description: "Wake up to stunning sunrises and end your day with magical sunsets on pristine beaches.",
-    features: ["Private Beach", "Sunset Views", "Water Sports"]
-  }
+    
+  },
+  {
+    id: 5,
+    image: villabed,
+    title: "A Home away from Home",
+    description: "Beautifully designed spaces with modern amenities and traditional Sri Lankan touches.",
+    
+  },
 ];
 
 export const VillaHero = () => {
@@ -123,23 +127,12 @@ export const VillaHero = () => {
               {currentVilla.title}
             </h1>
             
-            <h2 className="font-playfair text-2xl md:text-3xl font-medium text-accent mb-6">
-              {currentVilla.subtitle}
-            </h2>
-            
             <p className="font-inter text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
               {currentVilla.description}
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 text-white/80 font-inter text-sm mb-8">
-            {currentVilla.features.map((feature, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-accent rounded-full" />
-                <span>{feature}</span>
-              </div>
-            ))}
-          </div>
+         
 
           {/* Slide Indicators */}
           <div className="flex justify-center gap-2">

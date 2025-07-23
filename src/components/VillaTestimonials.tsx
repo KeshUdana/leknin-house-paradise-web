@@ -58,6 +58,21 @@ export const VillaTestimonials = () => {
             their unforgettable experiences at Leknin House.
           </p>
         </div>
+        <div className="relative mb-12 flex justify-center">
+  <div className="w-full md:w-2/3 lg:w-1/9 h-64  overflow-hidden shadow-lg relative">
+    <img
+      src="src/assets/guests1.jpg"
+      alt="Happy guest at Leknin House"
+      className="w-full h-full object-cover"
+    />
+    <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
+      <p className="text-white text-lg md:text-xl font-semibold">
+        Real Stories from Real Guests
+      </p>
+    </div>
+  </div>
+</div>
+
 
         {/* Testimonials Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
