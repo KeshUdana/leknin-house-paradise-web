@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Calendar } from "lucide-react";
+import logoIcon from "@/assets/icon.png";
 
 export const VillaNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -58,11 +59,12 @@ export const VillaNavigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo and Brand */}
 <div className="flex items-center">
-  <img
-    src="/src/assets/icon.png"
-    alt="Leknin House Logo"
-    className="h-16 w-auto object-contain" // h-10 = 40px height
-  />
+ <img
+  src={logoIcon}
+  alt="Leknin House Logo"
+  className="h-12 w-auto object-contain"
+/>
+
 </div>
 
           {/* Desktop Navigation */}
