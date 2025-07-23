@@ -23,6 +23,8 @@ const buttonVariants = cva(
         tropical: "bg-gradient-tropical text-white shadow-soft hover:shadow-elegant hover:scale-105 transform transition-all duration-300",
         sunset: "bg-gradient-sunset text-white shadow-soft hover:shadow-elegant hover:-translate-y-1 transform transition-all duration-300",
         villa: "bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:border-white/40 shadow-soft hover:shadow-elegant transition-all duration-300",
+        modern: "bg-primary/5 border border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground hover:border-primary shadow-soft hover:shadow-elegant hover:-translate-y-0.5 backdrop-blur-sm transition-all duration-300 font-medium",
+        modernSolid: "bg-primary text-primary-foreground shadow-elegant hover:shadow-floating hover:scale-105 transform transition-all duration-300 font-medium border-0",
       },
       size: {
         default: "h-10 px-4 py-2",

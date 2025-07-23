@@ -74,29 +74,31 @@ export const VillaNavigation = () => {
                 <Link
                   key={item.label}
                   to={item.href}
-                  className="font-inter text-blue-800 hover:text-blue-600 transition-colors text-sm"
+                  className="font-inter text-primary hover:text-accent transition-colors text-sm font-medium relative group"
                 >
                   {item.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-tropical group-hover:w-full transition-all duration-300"></span>
                 </Link>
               ) : (
                 <a
                   key={item.label}
                   href={item.href}
-                  className="font-inter text-blue-800 hover:text-blue-600 transition-colors text-sm"
+                  className="font-inter text-primary hover:text-accent transition-colors text-sm font-medium relative group"
                 >
                   {item.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-tropical group-hover:w-full transition-all duration-300"></span>
                 </a>
               )
             )}
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Button variant="outline" size="sm" className="text-blue-800 border-blue-800 hover:bg-blue-100">
+          <div className="hidden md:flex items-center space-x-3">
+            <Button variant="modern" size="sm">
               <Phone className="h-4 w-4" />
               Call Now
             </Button>
-            <Button variant="default" size="sm" className="bg-blue-800 text-white hover:bg-blue-700">
+            <Button variant="modernSolid" size="sm">
               <Calendar className="h-4 w-4" />
               Book Stay
             </Button>
@@ -106,7 +108,7 @@ export const VillaNavigation = () => {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-blue-800"
+            className="md:hidden text-primary hover:text-accent hover:bg-primary/5"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? (
@@ -122,13 +124,13 @@ export const VillaNavigation = () => {
       {isMenuOpen && (
         <div className="md:hidden bg-white backdrop-blur-md border-t border-gray-200 animate-fade-in">
           <div className="container mx-auto px-4 py-4">
-            <div className="flex flex-col space-y-4">
+                <div className="flex flex-col space-y-4">
               {navItems.map((item) =>
                 item.isExternal ? (
                   <Link
                     key={item.label}
                     to={item.href}
-                    className="font-inter text-blue-800 hover:text-blue-600 transition-colors py-2 text-base"
+                    className="font-inter text-primary hover:text-accent transition-colors py-2 text-base font-medium"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.label}
@@ -137,34 +139,23 @@ export const VillaNavigation = () => {
                   <a
                     key={item.label}
                     href={item.href}
-                    className="font-inter text-blue-800 hover:text-blue-600 transition-colors py-2 text-base"
+                    className="font-inter text-primary hover:text-accent transition-colors py-2 text-base font-medium"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.label}
                   </a>
                 )
               )}
-              <div className="pt-4 border-t border-gray-200 flex flex-col space-y-3">
-  {/* Call Now Button with Gradient Border */}
-  <Button
-    variant="outline"
-    size="sm"
-    className="justify-start relative overflow-hidden border-2 border-transparent bg-clip-padding bg-gradient-to-r from-blue-500 to-purple-600 text-blue-800 hover:text-white hover:from-blue-600 hover:to-purple-700 transition-all duration-300"
-  >
-    <Phone className="h-4 w-4 mr-2" />
-    Call Now
-  </Button>
-
-  {/* Book Stay Button with Solid Gradient */}
-  <Button
-    variant="default"
-    size="sm"
-    className="justify-start bg-gradient-to-r from-blue-600 to-purple-700 text-white hover:from-blue-700 hover:to-purple-800 transition-all duration-300 shadow-md"
-  >
-    <Calendar className="h-4 w-4 mr-2" />
-    Book Stay
-  </Button>
-</div>
+              <div className="pt-4 border-t border-primary/20 flex flex-col space-y-3">
+                <Button variant="modern" size="sm" className="justify-start">
+                  <Phone className="h-4 w-4 mr-2" />
+                  Call Now
+                </Button>
+                <Button variant="modernSolid" size="sm" className="justify-start">
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Book Stay
+                </Button>
+              </div>
 
             </div>
           </div>
