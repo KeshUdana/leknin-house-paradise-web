@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Waves, TreePine, Utensils, Car, Wifi, Wind } from "lucide-react";
-import villaInterior from "@/assets/villa-interior.jpg";
+import villaInterior from "@/assets/roomportrait.jpg";
 
 
 export const VillaAbout = () => {
