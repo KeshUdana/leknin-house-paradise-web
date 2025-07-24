@@ -1,132 +1,78 @@
 import { Card } from "@/components/ui/card";
 import { Star, Quote } from "lucide-react";
-
+import guestsBg from "../assets/guests1.jpg"; // ✅ Import the image
 
 export const VillaTestimonials = () => {
   const testimonials = [
-    {
-      name: "Sarah & Michael Johnson",
-      location: "London, UK",
-      rating: 5,
-      text: "Leknin House exceeded all our expectations! The villa is absolutely stunning, and the attention to detail is incredible. Waking up to ocean views every morning was pure magic. We'll definitely be back!",
-      date: "December 2023"
-    },
-    {
-      name: "Emma Thompson",
-      location: "Sydney, Australia",
-      rating: 5,
-      text: "The perfect blend of luxury and tranquility.This was the most relaxing vacation we've ever had.",
-      date: "November 2023"
-    },
-    {
-      name: "David & Lisa Chen",
-      location: "Singapore",
-      rating: 5,
-      text: "Leknin House is a true gem!",
-      date: "October 2023"
-    }
+    { name: "Kristi", location: "Czechia", rating: 5, text: "Peaceful stay at Ehela, like a sanctuary. Loved sipping tea and watching birds. Will come back." },
+    { name: "Jirka", location: "Czechia", rating: 5, text: "Stayed a month with family. Loved the privacy, space, and design of the villa." },
+    { name: "Marie", location: "France", rating: 5, text: "Backpacking stop. Cosy cabana, beautiful beach, warm host and dinner invite. Lovely experience." },
+    { name: "Andre", location: "France", rating: 5, text: "Final part of our trip and the most relaxing. Host was very helpful!" },
+    { name: "Maarten", location: "Germany", rating: 5, text: "Great place to unwind. Blue waters and chill vibes." },
   ];
 
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) => (
-      <Star 
-        key={i} 
-        className={`h-5 w-5 ${i < rating ? 'text-sunset fill-current' : 'text-muted-foreground'}`} 
-      />
+      <Star key={i} className={`h-5 w-5 ${i < rating ? "text-yellow-400 fill-current" : "text-muted-foreground"}`} />
     ));
   };
 
   return (
-    <section className="relative py-20 bg-gradient-to-br from-muted/20 via-background to-accent/5 watermark-leaves">
-      {/* CSS decorative elements */}
-      <div className="absolute top-20 right-20 w-32 h-32 bg-primary/6 rounded-full blur-3xl pointer-events-none" />
-      
-      <div className="relative z-10 container mx-auto px-4">
-        {/* Section Header */}
+    <section
+      className="relative py-20 bg-cover bg-center bg-no-repeat overflow-hidden"
+      style={{ backgroundImage: `url(${guestsBg})` }}
+    >
+      {/* Dark overlay for contrast */}
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+
+      <div className="relative z-10 container mx-auto px-4 text-white">
+        {/* Header */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Quote className="h-6 w-6 text-primary" />
-            <span className="font-inter text-sm tracking-wide text-primary uppercase">
-              Guest Reviews
-            </span>
+            <Quote className="h-6 w-6 text-yellow-300" />
+            <span className="font-inter text-sm tracking-wide uppercase">Guest Reviews</span>
           </div>
-          <h2 className="font-playfair text-4xl md:text-5xl font-bold text-foreground mb-6">
-            What Our Guests Say
-          </h2>
-          <p className="font-inter text-muted-foreground max-w-2xl mx-auto">
-            Don't just take our word for it. Read what our guests have to say about 
-            their unforgettable experiences at Leknin House.
-          </p>
+          <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6">What Our Guests Say</h2>
+          <p className="font-inter text-white/80 max-w-2xl mx-auto">Hear what our guests loved most during their stay at Leknin House.</p>
         </div>
-        <div className="relative mb-12 flex justify-center">
-  <div className="w-full md:w-2/3 lg:w-1/9 h-64  overflow-hidden shadow-lg relative">
-    <img
-      src="src/assets/guests1.jpg"
-      alt="Happy guest at Leknin House"
-      className="w-full h-full object-cover"
-    />
-    <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-      <p className="text-white text-lg md:text-xl font-semibold">
-        Real Stories from Real Guests
-      </p>
-    </div>
-  </div>
-</div>
 
-
-        {/* Testimonials Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <Card 
-              key={index} 
-              className="p-8 border-0 bg-card/60 backdrop-blur-sm hover:shadow-floating transition-all duration-300 hover:-translate-y-2"
-            >
-              <div className="space-y-4">
-                
-                {/* Avatar */}
-                <div className="flex justify-center">
-                  <div className="h-14 w-14 rounded-full overflow-hidden border border-border shadow-sm">
-                    <img
-                      src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(testimonial.name)}`}
-                      alt={`${testimonial.name}'s avatar`}
-                      className="object-cover h-full w-full"
-                    />
+        {/* Auto-Scrolling Carousel */}
+        <div className="overflow-hidden">
+          <div className="flex animate-scroll-x gap-6 w-max">
+            {[...testimonials, ...testimonials].map((testimonial, index) => (
+              <div key={index} className="w-[90vw] sm:w-[48vw] md:w-[48vw] lg:w-[30vw] flex-shrink-0">
+                <Card className="p-6 border-0 bg-white/80 backdrop-blur-sm shadow-md text-black">
+                  <div className="space-y-4">
+                    <div className="flex justify-center">
+                      <div className="h-14 w-14 rounded-full overflow-hidden border border-border shadow-sm">
+                        <img
+                          src={`https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(testimonial.name)}`}
+                          alt={`${testimonial.name}'s avatar`}
+                          className="object-cover h-full w-full"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-center gap-1">
+                      {renderStars(testimonial.rating)}
+                    </div>
+                    <div className="relative">
+                      <Quote className="h-8 w-8 text-accent/20 absolute -top-2 -left-2" />
+                      <p className="font-inter leading-relaxed relative z-10 text-muted-foreground">{testimonial.text}</p>
+                    </div>
+                    <div className="pt-4 border-t border-border text-center">
+                      <h4 className="font-inter font-semibold">{testimonial.name}</h4>
+                      <p className="text-sm">{testimonial.location}</p>
+                    </div>
                   </div>
-                </div>
-
-                {/* Rating */}
-                <div className="flex items-center justify-center gap-1">
-                  {renderStars(testimonial.rating)}
-                </div>
-
-                {/* Quote */}
-                <div className="relative">
-                  <Quote className="h-8 w-8 text-accent/20 absolute -top-2 -left-2" />
-                  <p className="font-inter text-muted-foreground leading-relaxed relative z-10">
-                    {testimonial.text}
-                  </p>
-                </div>
-
-                {/* Guest Info */}
-                <div className="pt-4 border-t border-border text-center">
-                  <h4 className="font-inter font-semibold text-foreground">
-                    {testimonial.name}
-                  </h4>
-                  <p className="text-sm text-muted-foreground">
-                    {testimonial.location}
-                  </p>
-                  <p className="text-xs text-muted-foreground/70 mt-1">
-                    {testimonial.date}
-                  </p>
-                </div>
+                </Card>
               </div>
-            </Card>
-          ))}
+            ))}
+          </div>
         </div>
 
-        {/* Bottom Stats */}
+        {/* Stats */}
         <div className="mt-16 text-center">
-          <div className="inline-flex items-center gap-8 p-6 bg-gradient-hero rounded-2xl text-white shadow-elegant">
+          <div className="inline-flex items-center gap-8 p-6 bg-gradient-to-r from-blue-600 to-purple-700 rounded-2xl text-white shadow-elegant">
             <div>
               <div className="flex items-center gap-1 justify-center mb-2">
                 {renderStars(5)}
@@ -138,11 +84,6 @@ export const VillaTestimonials = () => {
             <div>
               <p className="font-playfair text-2xl font-bold">100+</p>
               <p className="font-inter text-sm text-white/90">Happy Guests</p>
-            </div>
-            <div className="h-12 w-px bg-white/20" />
-            <div>
-              <p className="font-playfair text-2xl font-bold">98%</p>
-              <p className="font-inter text-sm text-white/90">Return Rate</p>
             </div>
           </div>
         </div>

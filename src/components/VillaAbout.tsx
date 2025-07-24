@@ -16,11 +16,7 @@ export const VillaAbout = () => {
       title: "Tropical Gardens",
       description: "Lush landscaped gardens"
     },
-    {
-      icon: Utensils,
-      title: "Chef Service",
-      description: "Personal chef available on request"
-    },
+    
     {
       icon: Car,
       title: "Airport Transfer",
@@ -31,11 +27,7 @@ export const VillaAbout = () => {
       title: "High-Speed WiFi",
       description: "Stay connected in paradise"
     },
-    {
-      icon: Wind,
-      title: "Air Conditioning",
-      description: "Climate control throughout"
-    }
+    
   ];
 
   return (
@@ -69,11 +61,6 @@ Nature’s Private Villa Escape
 Framed by the golden blossoms of the Ehela tree, Leknin House is more than a villa — it’s a sanctuary for bird lovers and nature seekers. From woodpeckers and peacocks to toucans resting at dusk, each day invites calm, connection, and quiet luxury by the poolside.
           </p>  </div>
 
-            <div className="mt-8">
-              <Button variant="luxury" size="lg" className="font-inter font-medium">
-                Explore the Villa
-              </Button>
-            </div>
           </div>
 
           {/* Image */}

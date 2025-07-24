@@ -36,7 +36,7 @@ export const VillaFooter = () => {
               <div className="flex items-center gap-3">
                 <MapPin className="h-4 w-4 text-accent" />
                 <span className="font-inter text-white/80 text-sm">
-                  Mirissa, Southern Province, Sri Lanka
+                  Tangalle, Southern Province, Sri Lanka
                 </span>
               </div>
               <div className="flex items-center gap-3">

@@ -1,11 +1,27 @@
+"use client"
+
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import villaHero from "@/assets/exterior1.jpg";
-import villaPool from "@/assets/pool1.jpg";
-import villaInterior from "@/assets/interior2.jpg";
-import beachSunset from "@/assets/beach1.jpg";
+
+// Import images 1-14
+import image1 from "@/assets/gallery/1.jpg";
+import image2 from "@/assets/gallery/2.jpg";
+import image3 from "@/assets/gallery/3.jpg";
+import image4 from "@/assets/gallery/4.jpg";
+import image6 from "@/assets/gallery/6.jpg";
+import image7 from "@/assets/gallery/7.jpg";
+import image8 from "@/assets/gallery/8.jpg";
+import image9 from "@/assets/gallery/9.jpg";
+import image10 from "@/assets/gallery/10.jpg";
+import image11 from "@/assets/gallery/11.jpg";
+import image12 from "@/assets/gallery/12.jpg";
+import image13 from "@/assets/gallery/13.jpg";
+import image14 from "@/assets/gallery/14.jpg";
+import image15 from "@/assets/gallery/15.jpg";
+import image16 from "@/assets/gallery/16.jpg";  
+import image17 from "@/assets/gallery/17.jpg";
 
 interface VillaGalleryModalProps {
   isOpen: boolean;
@@ -19,44 +35,65 @@ export const VillaGalleryModal = ({ isOpen, onClose }: VillaGalleryModalProps) =
 
   const galleryImages = [
     {
-      src: villaHero,
-      alt: "Leknin House Exterior",
-      category: "Exterior",
-      description: "Stunning architectural design with modern luxury"
-    },
+      src: image1,
+      alt: "Culture",
+      },
     {
-      src: villaPool,
-      alt: "Private Pool Area",
-      category: "Pool",
-      description: "Crystal clear waters in your private oasis"
-    },
+      src: image2,
+      alt: "Enter Home",
+      },
     {
-      src: villaInterior,
+      src: image3,
       alt: "Villa Interior",
-      category: "Interior",
-      description: "Elegant furnishings and spacious living areas"
-    },
+      },
     {
-      src: beachSunset,
-      alt: "Beach Sunset",
-      category: "Beach",
-      description: "Breathtaking sunsets from your doorstep"
-    },
+      src: image4,
+      alt: "Cozy Corner",
+      },
+    {
+      src: image6,
+      alt: "Freedom",
+      },
+    {
+      src: image7,
+      alt: "Kitchens",
+      },
+    {
+      src: image8,
+      alt: "Beach View",
+      },
+    {
+      src: image9,
+      alt: "Gardens",
+      },
+    {
+      src: image10,
+      alt: "Rest and Relax",
+      },
+    {
+      src: image11,
+      alt: "Poolside",
+      },
+    {
+      src: image12,
+      alt: "Dining Area",
+      },
+    {
+      src: image13,
+      alt: "Refreshing",
+      },
+    {
+      src: image14,
+      alt: "Cozy Corner",
+      },
       {
-      src: villaHero,
-      alt: "Leknin House Exterior",
-      category: "Exterior"
-    },
-    {
-      src: villaPool,
-      alt: "Private Pool Area",
-      category: "Pool"
-    },
-    {
-      src: villaInterior,
-      alt: "Villa Interior",
-      category: "Interior"
-    },
+      src: image15,
+      alt: "Freedom",
+      },
+      {
+      src: image16,
+      alt: "Privacy",
+      }
   ];
 
   const minSwipeDistance = 50;
@@ -164,9 +201,7 @@ export const VillaGalleryModal = ({ isOpen, onClose }: VillaGalleryModalProps) =
             {/* Image Info */}
             <div className="absolute bottom-4 left-4 right-4 text-white">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-inter bg-accent px-3 py-1 rounded-full">
-                  {galleryImages[currentIndex].category}
-                </span>
+                
                 <span className="text-xs text-white/80">
                   {currentIndex + 1} of {galleryImages.length}
                 </span>
@@ -174,9 +209,7 @@ export const VillaGalleryModal = ({ isOpen, onClose }: VillaGalleryModalProps) =
               <h4 className="font-playfair text-xl font-semibold mb-1">
                 {galleryImages[currentIndex].alt}
               </h4>
-              <p className="font-inter text-sm text-white/90">
-                {galleryImages[currentIndex].description}
-              </p>
+              
             </div>
           </div>
 

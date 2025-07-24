@@ -11,6 +11,28 @@ export const VillaNavigation = () => {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
 
+  const scrollToSection = (sectionId: string) => {
+    if (!isHomePage) {
+      window.location.href = `/#${sectionId}`;
+      return;
+    }
+
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleContactClick = () => {
+    setIsMenuOpen(false);
+    scrollToSection('contact');
+  };
+
+  const handleBookStayClick = () => {
+    setIsMenuOpen(false);
+    scrollToSection('booking'); // Make sure you have a section with id="booking"
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.pageYOffset;
@@ -45,6 +67,7 @@ export const VillaNavigation = () => {
     { label: "Location", href: isHomePage ? "#location" : "/#location", isExternal: !isHomePage },
     { label: "Testimonials", href: isHomePage ? "#testimonials" : "/#testimonials", isExternal: !isHomePage },
     { label: "Contact", href: isHomePage ? "#contact" : "/#contact", isExternal: !isHomePage },
+    { label: "Book Stay", href: isHomePage ? "#contact" : "/#contact", isExternal: !isHomePage }
   ];
 
   return (
@@ -58,14 +81,13 @@ export const VillaNavigation = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo and Brand */}
-<div className="flex items-center">
- <img
-  src={logoIcon}
-  alt="Leknin House Logo"
-  className="h-16 w-auto object-contain"
-/>
-
-</div>
+          <div className="flex items-center">
+            <img
+              src={logoIcon}
+              alt="Leknin House Logo"
+              className="h-16 w-auto object-contain"
+            />
+          </div>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
@@ -92,17 +114,7 @@ export const VillaNavigation = () => {
             )}
           </div>
 
-          {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-3">
-            <Button variant="modern" size="sm">
-              <Phone className="h-4 w-4" />
-              Call Now
-            </Button>
-            <Button variant="modernSolid" size="sm">
-              <Calendar className="h-4 w-4" />
-              Book Stay
-            </Button>
-          </div>
+        
 
           {/* Mobile Menu Button */}
           <Button
@@ -124,7 +136,7 @@ export const VillaNavigation = () => {
       {isMenuOpen && (
         <div className="md:hidden bg-white backdrop-blur-md border-t border-gray-200 animate-fade-in">
           <div className="container mx-auto px-4 py-4">
-                <div className="flex flex-col space-y-4">
+            <div className="flex flex-col space-y-4">
               {navItems.map((item) =>
                 item.isExternal ? (
                   <Link
@@ -147,16 +159,7 @@ export const VillaNavigation = () => {
                 )
               )}
               <div className="pt-4 border-t border-primary/20 flex flex-col space-y-3">
-                <Button variant="modern" size="sm" className="justify-start">
-                  <Phone className="h-4 w-4 mr-2" />
-                  Call Now
-                </Button>
-                <Button variant="modernSolid" size="sm" className="justify-start">
-                  <Calendar className="h-4 w-4 mr-2" />
-                  Book Stay
-                </Button>
               </div>
-
             </div>
           </div>
         </div>
