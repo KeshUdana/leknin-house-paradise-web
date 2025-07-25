@@ -27,11 +27,7 @@ export const VillaLocation = () => {
             />
           </div>
 
-          <div className="mt-4 text-sm text-muted-foreground space-y-1">
-            <p>📍 Southern Province, Sri Lanka</p>
-            <p>🏖️ 2 minutes walk to pristine beaches</p>
-            <p>✈️ 45 minutes from Mattala Airport</p>
-          </div>
+          
         </div>
       </div>
 
