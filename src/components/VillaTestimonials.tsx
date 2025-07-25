@@ -4,11 +4,11 @@ import guestsBg from "../assets/guests1.jpg"; // ✅ Import the image
 
 export const VillaTestimonials = () => {
   const testimonials = [
-    { name: "Kristi", location: "Czechia", rating: 5, text: "Peaceful stay at Ehela, like a sanctuary. Loved sipping tea and watching birds. Will come back." },
-    { name: "Jirka", location: "Czechia", rating: 5, text: "Stayed a month with family. Loved the privacy, space, and design of the villa." },
-    { name: "Marie", location: "France", rating: 5, text: "Backpacking stop. Cosy cabana, beautiful beach, warm host and dinner invite. Lovely experience." },
-    { name: "Andre", location: "France", rating: 5, text: "Final part of our trip and the most relaxing. Host was very helpful!" },
-    { name: "Maarten", location: "Germany", rating: 5, text: "Great place to unwind. Blue waters and chill vibes." },
+    { name: "Kristi", location: "Czechia", rating: 5, text: "I had the pleasure to visit Ehela for a month and it was the most peaceful stay I've ever had. Situated in a beautiful garden, it felt like a sanctuary and I slept like a log! The mornings were the best for me as I could quietly sip my tea on the patio and watch all the birds. I will surely come back." },
+    { name: "Jirka", location: "Czechia", rating: 5, text: "I stayed in the villa for a month with my wife and my niece and we truly enjoyed it! I liked the privacy and I admired the way the main house is built, it's very spacious and airy. Next time, I am taking my friends with me and hopefully we will be able to have a barbecue and I can taste Tiger beer and a delicious Sri Lankan rum again." },
+    { name: "Marie", location: "France", rating: 5, text: "I was backpacking around Sri Lanka with my best friend and we needed a place to stay for just a couple of nights. So we booked a tiny cabana at Ehela and it was just what we needed. Cosy, air-conned calm spot with a beautiful nearby beach to relax. The owner is really nice and he invited us for dinner with his family who stayed at the villa." },
+    { name: "Andre", location: "France", rating: 5, text: "It was a beautiful and pleasant week at Ehela, which was our final and most relaxing part of our holiday. Me and my partner and our dear friends chose this place through a recommendation. The host was really nice and helpful and even arranged our drive back to the airport." },
+    { name: "Maarten", location: "Germany", rating: 5, text: "Awesome place to chill as home and do nothing but relax your mind, and soak up the sun at the lovely beaches nearby with a dip in blue waters." },
   ];
 
   const renderStars = (rating: number) => {

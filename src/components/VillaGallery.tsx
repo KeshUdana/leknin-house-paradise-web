@@ -53,8 +53,7 @@ export const VillaGallery = () => {
             Experience the Beauty
           </h2>
           <p className="font-inter text-muted-foreground max-w-2xl mx-auto">
-            Explore our stunning villa through these carefully curated images showcasing 
-            the elegance and natural beauty of Leknin House.
+            Explore Leknin House.
           </p>
         </div>
 

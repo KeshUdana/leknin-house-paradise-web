@@ -16,7 +16,7 @@ export const VillaLocation = () => {
           {/* Google Maps Embed - Full Width */}
           <div className="aspect-video w-full rounded-xl overflow-hidden shadow-lg">
             <iframe
-              src= "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d897.6683060059189!2d80.787944!3d6.019012!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae14be70a0d71dd%3A0x3f46dfc13e6dd09f!2sEhela!5e1!3m2!1sen!2sus!4v1753376727248!5m2!1sen!2sus" 
+              src= "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d991.9566043955549!2d80.787754!3d6.018554000000001!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae14be70a0d71dd%3A0x3f46dfc13e6dd09f!2sEhela!5e0!3m2!1sen!2sus!4v1753417059484!5m2!1sen!2sus"  
               width="100%"
               height="100%"
               style={{ border: 0 }}

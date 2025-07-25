@@ -20,13 +20,13 @@ const villaSlides = [
     id: 2,
     image: villaPool,
     title: "Private Pool Villa",
-    description: "Dive into luxury with our infinity pool overlooking the Indian Ocean. Pure bliss awaits.",
+    description: "Dive in. Pure bliss awaits.",
     
   },
   {
     id: 3,
     image: villaInterior,
-    title: "Luxury Interiors",
+    title: "Traditional Interiors",
     description: "Beautifully designed spaces with modern amenities and traditional Sri Lankan touches.",
     
   },

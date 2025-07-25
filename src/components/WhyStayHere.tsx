@@ -7,14 +7,8 @@ export const WhyStayHere = () => {
     {
       icon: Heart,
       title: "Peaceful Retreat",
-      description: "Escape the hustle and bustle in our serene sanctuary, where tranquility meets luxury.",
+      description: "Escape the hustle and bustle in our serene sanctuar.",
       gradient: "bg-gradient-hero"
-    },
-    {
-      icon: Crown,
-      title: "Luxury Experience",
-      description: "Indulge in premium amenities and personalized service that exceeds expectations.",
-      gradient: "bg-gradient-sunset"
     },
     {
       icon: Palmtree,
@@ -25,7 +19,7 @@ export const WhyStayHere = () => {
     {
       icon: Waves,
       title: "Ocean Access",
-      description: "Direct beach access for swimming, surfing, and water sports adventures.",
+      description: "Beach access for swimming, surfing, and water sports adventures.",
       gradient: "bg-gradient-hero"
     }
   ];
@@ -45,9 +39,7 @@ export const WhyStayHere = () => {
             Why Stay at Leknin House?
           </h2>
           <p className="font-inter text-muted-foreground max-w-3xl mx-auto text-lg">
-            Discover what makes our villa the perfect destination for your dream vacation. 
-            From luxury amenities to natural beauty, every moment here is designed to create 
-            unforgettable memories.
+            Discover what makes our villa the perfect destination for your dream vacation.
           </p>
         </div>
 
