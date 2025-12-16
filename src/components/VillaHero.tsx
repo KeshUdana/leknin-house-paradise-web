@@ -12,7 +12,7 @@ const villaSlides = [
   {
     id: 1,
     image: villaHero,
-    title: "Leknin House",
+    title: "The Ehela",
     description: "Experience the southern coast in the Sri Lankan way.",
     
   },
@@ -85,7 +85,7 @@ export const VillaHero = () => {
             >
               <img
                 src={slide.image}
-                alt={`${slide.title} - Luxury villa in Mirissa, Sri Lanka`}
+                alt={`${slide.title} - Luxury villa in Tangalle, Sri Lanka`}
                 className="w-full h-full object-cover"
                 loading={index === 0 ? "eager" : "lazy"}
               />
