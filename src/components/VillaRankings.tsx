@@ -15,13 +15,13 @@ const VillaRankings = () => {
   const rankings: Ranking[] = [
     {
       platform: "Agoda",
-      link: "https://www.agoda.com/",
+      link: "https://www.agoda.com/en-ie/the-ehela/hotel/tangalle-lk.html?cid=1844104&ds=zXSRfEXBX77hP7gt",
       logo: agodaLogo,
       color: "from-green-500 to-green-600"
     },
     {
       platform: "Booking.com",
-      link: "https://www.booking.com/",
+      link: "https://www.booking.com/hotel/lk/the-ehela.html",
       logo: bookingLogo,
       color: "from-blue-500 to-blue-600"
     },

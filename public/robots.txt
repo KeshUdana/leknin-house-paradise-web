@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.lekninhouse.com/sitemap.xml
+Sitemap: https://www.theehela.com/sitemap.xml

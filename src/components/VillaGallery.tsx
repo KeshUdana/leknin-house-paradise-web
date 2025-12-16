@@ -53,7 +53,7 @@ export const VillaGallery = () => {
             Experience the Beauty
           </h2>
           <p className="font-inter text-muted-foreground max-w-2xl mx-auto">
-            Explore Leknin House.
+            Explore the Ehela
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export const VillaGallery = () => {
               <div className="relative aspect-square overflow-hidden">
                 <img
                   src={image.src}
-                  alt={`${image.alt} - Luxury villa accommodation in Mirissa, Sri Lanka`}
+                  alt={`${image.alt} - Luxury villa accommodation in Tangalle, Sri Lanka`}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   loading="lazy"
                 />
