@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Calendar } from "lucide-react";
-import logoIcon from "@/assets/icon.jpg";
+import logoIcon from "@/assets/icon.jpeg";
 
 export const VillaNavigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

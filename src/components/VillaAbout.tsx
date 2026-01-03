@@ -44,21 +44,21 @@ export const VillaAbout = () => {
                 Your Private Sanctuary
               </span>
               <h2 className="font-playfair text-4xl md:text-5xl font-bold text-foreground mt-2 mb-6">
-                About Leknin House
+                About the Ehela
               </h2>
             </div>
             
             <div className="space-y-6 text-muted-foreground font-inter leading-relaxed">
               
               
-        <p> A Serendipitous Discovery
-Leknin House was born from a spontaneous stop by Eshantha and his family, captivated by the stunning Pallikudawa Bay and its vibrant natural beauty. Drawn to the lush greenery, friendly birdlife, and serene atmosphere, Esh couldn’t forget this tropical paradise — and decided to bring a dream retreat to life.
+        <p> The Ehela was born from a spontaneous stop by Eshantha and his family, captivated by the stunning Pallikudawa Bay and its vibrant natural beauty. Drawn to the lush greenery, friendly birdlife, and serene atmosphere, Esh couldn’t forget this tropical paradise,and decided to bring a dream retreat to life.
+ was born from a spontaneous stop by Eshantha and his family, captivated by the stunning Pallikudawa Bay and its vibrant natural beauty. Drawn to the lush greenery, friendly birdlife, and serene atmosphere, Esh couldn’t forget this tropical paradise,and decided to bring a dream retreat to life.
 
 Steps from the Beach, Close to Tangalle
-Just 150 meters from the beach and a kilometer from Tangalle town, Leknin House offers the perfect balance of seclusion and accessibility. Despite pandemic setbacks, the vision for a peaceful, private haven came to life — surrounded by trees, birds, and ocean breeze.
+Just 150 meters from the beach and a kilometer from Tangalle town, the Ehela offers the perfect balance of seclusion and accessibility. Despite pandemic setbacks, the vision for a peaceful, private haven came to life — surrounded by trees, birds, and ocean breeze.
 
 Nature’s Private Villa Escape
-Framed by the golden blossoms of the Ehela tree, Leknin House is more than a villa — it’s a sanctuary for bird lovers and nature seekers. From woodpeckers and peacocks to toucans resting at dusk, each day invites calm, connection, and quiet luxury by the poolside.
+Framed by the golden blossoms of the Ehela tree, the Ehela is more than a villa,it’s a sanctuary for bird lovers and nature seekers. From woodpeckers and peacocks to toucans resting at dusk, each day invites calm, connection, and quiet luxury by the poolside.
           </p>  </div>
 
           </div>
@@ -68,7 +68,7 @@ Framed by the golden blossoms of the Ehela tree, Leknin House is more than a vil
             <div className="relative overflow-hidden rounded-2xl shadow-floating">
               <img
                 src={villaInterior}
-                alt="Leknin House Interior - Luxury villa accommodation in Mirissa, Sri Lanka"
+                alt="The Ehela Interior - Luxury villa accommodation in Tangalle, Sri Lanka"
                 className="w-full h-[600px] object-cover"
                 loading="lazy"
               />

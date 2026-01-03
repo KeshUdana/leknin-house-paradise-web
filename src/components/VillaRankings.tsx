@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import bookingLogo from "../assets/bookingcom-1.svg";
-import tripAdvisorLogo from "../assets/tripadvisor-seeklogo.png";
+import agodaLogo from "../assets/agoda.svg";
 import airbnbLogo from "../assets/airbnb.svg";
 
 interface Ranking {
@@ -14,14 +14,14 @@ interface Ranking {
 const VillaRankings = () => {
   const rankings: Ranking[] = [
     {
-      platform: "TripAdvisor",
-      link: "https://www.tripadvisor.com/",
-      logo: tripAdvisorLogo,
+      platform: "Agoda",
+      link: "https://www.agoda.com/en-ie/the-ehela/hotel/tangalle-lk.html?cid=1844104&ds=zXSRfEXBX77hP7gt",
+      logo: agodaLogo,
       color: "from-green-500 to-green-600"
     },
     {
       platform: "Booking.com",
-      link: "https://www.booking.com/",
+      link: "https://www.booking.com/hotel/lk/the-ehela.html",
       logo: bookingLogo,
       color: "from-blue-500 to-blue-600"
     },

@@ -36,7 +36,7 @@ export const WhyStayHere = () => {
             The Experience
           </span>
           <h2 className="font-playfair text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Why Stay at Leknin House?
+            Why Stay at the Ehela?
           </h2>
           <p className="font-inter text-muted-foreground max-w-3xl mx-auto text-lg">
             Discover what makes our villa the perfect destination for your dream vacation.

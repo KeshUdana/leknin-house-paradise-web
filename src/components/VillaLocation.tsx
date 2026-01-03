@@ -9,7 +9,7 @@ export const VillaLocation = () => {
           <div className="flex items-center gap-3 mb-6">
             <MapPin className="h-6 w-6 text-primary" />
             <h3 className="font-playfair text-xl sm:text-2xl font-bold text-foreground">
-              Leknin House, Tangalle
+              The Ehela, Tangalle
             </h3>
           </div>
 
@@ -47,7 +47,7 @@ export const VillaLocation = () => {
           </div>
           <div className="p-4">
             <div className="text-2xl font-bold text-primary mb-2">45 min</div>
-            <div className="text-muted-foreground">From airport</div>
+            <div className="text-muted-foreground">From Mattala International Airport</div>
           </div>
         </div>
       </div>

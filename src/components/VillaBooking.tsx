@@ -153,7 +153,7 @@ const sendEmail = async () => {
                 Book Your Stay
               </h2>
               <p className="font-inter text-muted-foreground text-lg leading-relaxed">
-                Ready to experience the magic of Leknin House? Contact us to check availability 
+                Ready to experience the magic of the Ehela? Contact us to check availability 
                 and make your reservation for an unforgettable tropical getaway.
               </p>
             </div>
@@ -220,7 +220,7 @@ const sendEmail = async () => {
               <div className="space-y-3 font-inter text-sm">
                 <div className="flex items-center gap-3">
                   <MapPin className="h-4 w-4" />
-                  <span>Mirissa, Southern Province, Sri Lanka</span>
+                  <span>Tangalle, Southern Province, Sri Lanka</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Users className="h-4 w-4" />

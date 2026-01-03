@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Star, Quote } from "lucide-react";
-import guestsBg from "../assets/guests1.jpg"; // ✅ Import the image
+import guestsBg from "../assets/guests1.jpg"; 
 
 export const VillaTestimonials = () => {
   const testimonials = [
@@ -33,7 +33,7 @@ export const VillaTestimonials = () => {
             <span className="font-inter text-sm tracking-wide uppercase">Guest Reviews</span>
           </div>
           <h2 className="font-playfair text-4xl md:text-5xl font-bold mb-6">What Our Guests Say</h2>
-          <p className="font-inter text-white/80 max-w-2xl mx-auto">Hear what our guests loved most during their stay at Leknin House.</p>
+          <p className="font-inter text-white/80 max-w-2xl mx-auto">Hear what our guests loved most during their stay at the Ehela.</p>
         </div>
 
         {/* Auto-Scrolling Carousel */}
