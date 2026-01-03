@@ -1,15 +1,9 @@
-import { SitemapStream } from 'sitemap'
-import { createWriteStream } from 'node:fs'
+import { SitemapStream, streamToPromise } from 'sitemap'
+import { existsSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 // 1️⃣ Replace with your actual domain
-const hostname = 'https://www.lekninhouse.com'
-
-// Create the SitemapStream
-const sitemap = new SitemapStream({ hostname })
-
-// 2️⃣ Pipe the stream to your file
-const writeStream = createWriteStream('./dist/sitemap.xml')
-sitemap.pipe(writeStream)
+const hostname = 'https://www.theehela.com'
 
 // 3️⃣ Your defined routes
 const links = [
@@ -17,12 +11,24 @@ const links = [
   { url: '/about', changefreq: 'monthly', priority: 0.7 },
 ]
 
-// 4️⃣ Write each link
-links.forEach(link => sitemap.write(link))
+// Create the SitemapStream
+const sitemap = new SitemapStream({ hostname })
 
-// 5️⃣ End the stream
+// Write each link
+links.forEach(link => sitemap.write(link))
 sitemap.end()
 
-writeStream.on('finish', () => {
-  console.log('✅ Sitemap generated at dist/sitemap.xml')
-})
+const xml = await streamToPromise(sitemap).then(data => data.toString())
+
+// Always write to /public so Vite copies it to /dist during build
+const publicPath = resolve('public', 'sitemap.xml')
+writeFileSync(publicPath, xml)
+
+// If /dist exists (e.g. post-build), also write there for convenience
+const distDir = resolve('dist')
+if (existsSync(distDir)) {
+  const distPath = resolve('dist', 'sitemap.xml')
+  writeFileSync(distPath, xml)
+}
+
+console.log('✅ Sitemap generated at public/sitemap.xml')
